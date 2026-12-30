@@ -1,0 +1,3164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>NOCHE PICANTE — Juegos de Fiesta +18</title>
+  <meta name="description" content="Juegos de fiesta para adultos: Verdad o Reto, ¿Quién es más probable?, Yo Nunca Nunca, La Botella y La Bomba con niveles Cielo, Tierra, Infierno y Mix." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ======================================================================
+       DESIGN TOKENS & DYNAMIC MOOD THEMES
+       ====================================================================== */
+    :root {
+      --font-display: 'Syne', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      /* Normal mode: Midnight Lounge / Champagne Gold */
+      --bg-base: #0D0F13;
+      --bg-glow-1: rgba(240, 168, 75, 0.14);
+      --bg-glow-2: rgba(56, 178, 172, 0.11);
+      --surface-1: #161920;
+      --surface-2: #1E222B;
+      --surface-card: linear-gradient(158deg, #1E222C 0%, #14171D 100%);
+      --line: rgba(250, 244, 236, 0.085);
+      --line-strong: rgba(250, 244, 236, 0.16);
+      --ink: #FAF4EC;
+      --ink-muted: rgba(250, 244, 236, 0.64);
+      --ink-subtle: rgba(250, 244, 236, 0.42);
+      --accent: #F0A84B;
+      --accent-2: #E66F51;
+      --accent-soft: rgba(240, 168, 75, 0.15);
+      --accent-ink: #161008;
+      --success: #34D399;
+      --warning: #F5B041;
+      --danger: #F05D5E;
+      --bottle-a: #2E3440;
+      --bottle-b: #E5A952;
+      --bottle-c: #1C2029;
+      --bottle-cap: #F0A84B;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-card: 0 22px 48px -20px rgba(0, 0, 0, 0.78), 0 2px 8px rgba(0, 0, 0, 0.4);
+      --shadow-soft: 0 10px 26px -14px rgba(0, 0, 0, 0.65);
+    }
+
+    /* +18 mode: Deep Velvet Burgundy / Crimson Rose */
+    body[data-mode="hot"] {
+      --bg-base: #12090D;
+      --bg-glow-1: rgba(232, 61, 91, 0.22);
+      --bg-glow-2: rgba(240, 185, 107, 0.11);
+      --surface-1: #1B0F14;
+      --surface-2: #25151C;
+      --surface-card: linear-gradient(158deg, #27151D 0%, #170C11 100%);
+      --line: rgba(255, 240, 235, 0.09);
+      --line-strong: rgba(255, 240, 235, 0.18);
+      --accent: #E83D5B;
+      --accent-2: #F0A259;
+      --accent-soft: rgba(232, 61, 91, 0.18);
+      --accent-ink: #FFF7F5;
+      --bottle-a: #4A1727;
+      --bottle-b: #E83D5B;
+      --bottle-c: #250B14;
+      --bottle-cap: #F0A259;
+    }
+
+    /* +18 Infierno: Molten Obsidian Ember / Vermilion */
+    body[data-mode="hot"][data-level="infierno"] {
+      --bg-base: #140707;
+      --bg-glow-1: rgba(255, 66, 46, 0.26);
+      --bg-glow-2: rgba(255, 138, 61, 0.14);
+      --surface-1: #1E0C0D;
+      --surface-2: #291112;
+      --surface-card: linear-gradient(158deg, #2C1212 0%, #180909 100%);
+      --accent: #FF4A2E;
+      --accent-2: #FF943D;
+      --accent-soft: rgba(255, 74, 46, 0.2);
+      --accent-ink: #FFF7F2;
+      --bottle-a: #5A1612;
+      --bottle-b: #FF5D3A;
+      --bottle-c: #2B0A08;
+      --bottle-cap: #FF943D;
+    }
+
+    /* ======================================================================
+       RESET & BASE
+       ====================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-base);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      transition: background-color 0.45s ease;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 72% 46% at 10% 8%, var(--bg-glow-1) 0%, transparent 65%),
+        radial-gradient(ellipse 68% 44% at 92% 90%, var(--bg-glow-2) 0%, transparent 65%);
+      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    input, textarea, select {
+      font-family: inherit;
+      user-select: text;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    /* Tactile matte film grain overlay */
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 448px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding:
+        calc(0.65rem + env(safe-area-inset-top, 0px))
+        calc(1rem + env(safe-area-inset-right, 0px))
+        calc(1.75rem + env(safe-area-inset-bottom, 0px))
+        calc(1rem + env(safe-area-inset-left, 0px));
+    }
+
+    .hidden { display: none !important; }
+
+    /* ======================================================================
+       HEADER
+       ====================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin: 0 -1rem 0.9rem;
+      padding:
+        calc(0.65rem + env(safe-area-inset-top, 0px))
+        1rem
+        0.7rem;
+      margin-top: calc(-0.65rem - env(safe-area-inset-top, 0px));
+      background: color-mix(in srgb, var(--bg-base) 82%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .brand-btn {
+      text-align: left;
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      flex-shrink: 0;
+      transition: background-color 0.3s ease;
+    }
+
+    .brand-sub {
+      margin: 0.18rem 0 0;
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface-1);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--line-strong);
+    }
+
+    .icon-btn:active { transform: scale(0.93); }
+
+    .players-pill {
+      height: 40px;
+      padding: 0 0.78rem;
+      border-radius: 12px;
+      background: var(--surface-1);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .players-pill:hover {
+      background: var(--surface-2);
+      border-color: var(--line-strong);
+    }
+
+    .players-pill:active { transform: scale(0.95); }
+
+    /* ======================================================================
+       GLOBAL CONTROLS: MODE + LEVEL (CIELO / TIERRA / INFIERNO / MIX)
+       ====================================================================== */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 1.05rem;
+    }
+
+    .mode-switch {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-1);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 4px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .mode-thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      transition: transform 0.3s cubic-bezier(0.32, 1.32, 0.55, 1), background 0.35s ease;
+      box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.5);
+    }
+
+    body[data-mode="hot"] .mode-thumb {
+      transform: translateX(100%);
+    }
+
+    .mode-btn {
+      position: relative;
+      z-index: 1;
+      height: 40px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.38rem;
+      transition: color 0.25s ease;
+    }
+
+    .mode-btn.is-active {
+      color: var(--accent-ink);
+    }
+
+    .level-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.35rem;
+      background: var(--surface-1);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 4px;
+    }
+
+    .level-btn {
+      height: 36px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.26rem;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .level-btn:active { transform: scale(0.95); }
+
+    .level-btn.is-active {
+      background: var(--surface-2);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--line-strong), 0 3px 10px -4px rgba(0, 0, 0, 0.55);
+    }
+
+    .level-btn[data-lvl="cielo"].is-active {
+      background: rgba(96, 165, 250, 0.16);
+      color: #DBEAFE;
+      box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.3);
+    }
+
+    .level-btn[data-lvl="tierra"].is-active {
+      background: rgba(240, 168, 75, 0.16);
+      color: #FDE6C4;
+      box-shadow: inset 0 0 0 1px rgba(240, 168, 75, 0.3);
+    }
+
+    .level-btn[data-lvl="infierno"].is-active {
+      background: rgba(255, 74, 46, 0.2);
+      color: #FFE4DE;
+      box-shadow: inset 0 0 0 1px rgba(255, 106, 77, 0.36);
+    }
+
+    .level-btn[data-lvl="mix"].is-active {
+      background: rgba(52, 211, 153, 0.16);
+      color: #D1FAE5;
+      box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.3);
+    }
+
+    .mood-hint {
+      margin: 0;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.005em;
+    }
+
+    /* ======================================================================
+       HOME VIEW & GAME TILES
+       ====================================================================== */
+    .view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      animation: viewIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .game-tile {
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      background: var(--surface-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.05rem;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 156px;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .game-tile::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 92% 10%, var(--accent-soft), transparent 58%);
+      opacity: 0.55;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .game-tile:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+    }
+
+    .game-tile:hover::before { opacity: 0.95; }
+
+    .game-tile:active { transform: scale(0.97); }
+
+    .game-tile.hero {
+      grid-column: 1 / -1;
+      min-height: 132px;
+      flex-direction: row;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.2rem;
+      background: linear-gradient(140deg, var(--surface-2) 0%, var(--surface-1) 100%);
+      border-color: var(--line-strong);
+    }
+
+    .game-tile.hero::before {
+      background: radial-gradient(circle at 86% 50%, var(--accent-soft), transparent 62%);
+      opacity: 1;
+    }
+
+    .tile-content {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+    }
+
+    .tile-kicker {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--accent);
+      margin-bottom: 0.32rem;
+    }
+
+    .tile-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.02rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .game-tile.hero .tile-title {
+      font-size: 1.42rem;
+    }
+
+    .tile-desc {
+      margin: 0.35rem 0 0;
+      font-size: 0.75rem;
+      line-height: 1.38;
+      color: var(--ink-muted);
+    }
+
+    .tile-icon {
+      position: relative;
+      z-index: 1;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(255, 250, 245, 0.05);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-bottom: 0.85rem;
+    }
+
+    .game-tile.hero .tile-emblem {
+      position: relative;
+      z-index: 1;
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .custom-bar {
+      margin-top: 0.85rem;
+      width: 100%;
+      padding: 0.88rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-1);
+      border: 1px dashed var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.14s ease;
+    }
+
+    .custom-bar:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+    }
+
+    .custom-bar:active { transform: scale(0.98); }
+
+    .custom-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .count-chip {
+      min-width: 22px;
+      height: 22px;
+      padding: 0 0.42rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-footer {
+      margin-top: auto;
+      padding-top: 1.4rem;
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--ink-subtle);
+    }
+
+    /* ======================================================================
+       PLAYING CARDS (LUXURY TACTILE STAGE)
+       ====================================================================== */
+    .player-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-1);
+      border: 1px solid var(--line);
+      margin-bottom: 0.85rem;
+    }
+
+    .player-info {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .avatar-disc {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .player-label {
+      margin: 0;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+
+    .player-name {
+      margin: 0.06rem 0 0;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-stats {
+      margin: 0.08rem 0 0;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .ghost-btn {
+      height: 34px;
+      padding: 0 0.72rem;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink);
+      flex-shrink: 0;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+
+    .ghost-btn:hover { border-color: var(--line-strong); }
+    .ghost-btn:active { transform: scale(0.95); }
+
+    .play-card {
+      position: relative;
+      flex: 1;
+      min-height: 292px;
+      padding: 2.3rem 1.5rem 2.2rem;
+      border-radius: 26px;
+      background: var(--surface-card);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    .play-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, var(--accent-soft), transparent 65%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 28%);
+      pointer-events: none;
+    }
+
+    .card-corner {
+      position: absolute;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--ink-subtle);
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    .card-corner.tl { top: 1rem; left: 1.15rem; }
+    .card-corner.br { bottom: 1.1rem; right: 1.15rem; transform: rotate(180deg); }
+
+    .card-meta-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-bottom: 1.05rem;
+    }
+
+    .card-badge {
+      padding: 0.34rem 0.72rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card-level-chip {
+      padding: 0.3rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .card-text {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: clamp(1.28rem, 4.9vw, 1.62rem);
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      max-width: 22ch;
+    }
+
+    .card-text .accent {
+      color: var(--accent);
+    }
+
+    .card-helper {
+      position: relative;
+      z-index: 1;
+      margin: 1.15rem 0 0;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .deck-footer {
+      position: absolute;
+      left: 1.25rem;
+      right: 1.25rem;
+      bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .deck-progress {
+      flex: 1;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .deck-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .deck-count {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--ink-subtle);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* ======================================================================
+       BUTTONS
+       ====================================================================== */
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .btn-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--accent-ink);
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: 0.015em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.72);
+      transition: transform 0.14s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:active { transform: scale(0.96); }
+
+    .btn-truth {
+      height: 56px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-truth:hover { border-color: var(--accent); }
+    .btn-truth:active { transform: scale(0.96); }
+
+    .btn-dare {
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--accent-ink);
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.75);
+      transition: transform 0.14s ease, filter 0.2s ease;
+    }
+
+    .btn-dare:hover { filter: brightness(1.07); }
+    .btn-dare:active { transform: scale(0.96); }
+
+    .btn-outcome {
+      height: 44px;
+      border-radius: 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      border: 1px solid var(--line);
+      background: var(--surface-1);
+      color: var(--ink);
+      transition: transform 0.14s ease, background-color 0.2s ease;
+    }
+
+    .btn-outcome:active { transform: scale(0.95); }
+    .btn-outcome.ok { background: rgba(52, 211, 153, 0.14); border-color: rgba(52, 211, 153, 0.32); color: #A7F3D0; }
+    .btn-outcome.shot { background: rgba(245, 176, 65, 0.14); border-color: rgba(245, 176, 65, 0.34); color: #FDE68A; }
+    .btn-outcome.skip { background: var(--surface-2); color: var(--ink-muted); }
+
+    /* ======================================================================
+       LA BOTELLA (ROULETTE TABLE)
+       ====================================================================== */
+    .bottle-view {
+      align-items: center;
+    }
+
+    .bottle-intro {
+      margin: 0 0 0.9rem;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .bottle-table {
+      position: relative;
+      width: min(304px, 82vw);
+      height: min(304px, 82vw);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 42%, var(--surface-2) 0%, var(--surface-1) 68%, rgba(0,0,0,0.45) 100%);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-card), inset 0 0 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.2rem 0 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .bottle-table-ring {
+      position: absolute;
+      inset: 18px;
+      border-radius: 50%;
+      border: 1px dashed var(--line-strong);
+      pointer-events: none;
+    }
+
+    .bottle-table-ticks {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.32;
+    }
+
+    .bottle-players-ring {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .bottle-chip {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 0.28rem 0.62rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bg-base) 90%, transparent);
+      border: 1px solid var(--line-strong);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      max-width: 88px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .bottle-chip.is-winner {
+      transform: translate(-50%, -50%) scale(1.12);
+      background: var(--accent);
+      border-color: var(--ink);
+      color: var(--accent-ink);
+      z-index: 4;
+    }
+
+    .bottle-trigger {
+      position: relative;
+      z-index: 2;
+      width: 148px;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #bottleElement {
+      width: 72px;
+      height: 162px;
+      transform-origin: center center;
+      transition: transform 4.2s cubic-bezier(0.11, 0.86, 0.14, 1);
+      will-change: transform;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
+    }
+
+    .bottle-result {
+      width: 100%;
+      padding: 1rem 1rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-1);
+      border: 1px solid var(--line);
+      text-align: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .bottle-result-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .bottle-result-title .winner-name {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .bottle-prompt {
+      margin: 0.75rem 0 0;
+      padding: 0.72rem 0.85rem;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .bottle-quick {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+
+    .bottle-quick-btn {
+      height: 38px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+
+    .bottle-quick-btn.dare {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+
+    .bottle-quick-btn:active { transform: scale(0.95); }
+
+    /* ======================================================================
+       LA BOMBA (FUSE RING)
+       ====================================================================== */
+    .bomb-stage {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .bomb-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .bomb-ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 5;
+    }
+
+    .bomb-ring-fill {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 295.3;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.18s linear, stroke 0.25s ease;
+    }
+
+    .bomb-emoji {
+      font-size: 3.1rem;
+      line-height: 1;
+      transition: transform 0.18s ease;
+    }
+
+    .bomb-ticking {
+      animation: bombPulse var(--pulse-speed, 0.65s) infinite ease-in-out;
+    }
+
+    /* ======================================================================
+       MODALS (BOTTOM SHEET ON MOBILE / CENTERED ON DESKTOP)
+       ====================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 4, 6, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 1rem;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 448px;
+      max-height: 86dvh;
+      background: var(--surface-1);
+      border: 1px solid var(--line-strong);
+      border-radius: 24px 24px 0 0;
+      padding: 1.2rem 1.15rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.65);
+      animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 24px;
+        padding: 1.3rem;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .modal-sub {
+      margin: 0.2rem 0 0;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .field {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.84rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field:focus { border-color: var(--accent); }
+    .field::placeholder { color: var(--ink-subtle); }
+
+    select.field {
+      padding: 0.66rem 0.55rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    textarea.field {
+      resize: none;
+      line-height: 1.42;
+    }
+
+    .btn-add {
+      padding: 0 1rem;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--accent-ink);
+      font-size: 0.82rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: transform 0.14s ease;
+    }
+
+    .btn-add:active { transform: scale(0.95); }
+
+    .list-scroll {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+      margin-top: 0.85rem;
+      padding-right: 0.15rem;
+      min-height: 48px;
+      max-height: 36dvh;
+    }
+
+    .list-empty {
+      margin: 0;
+      padding: 1.5rem 0.5rem;
+      text-align: center;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--ink-subtle);
+    }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.58rem 0.7rem;
+      border-radius: 13px;
+      background: var(--bg-base);
+      border: 1px solid var(--line);
+    }
+
+    .player-row.is-leader {
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .player-row-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .player-row-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .player-row-name {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-row-meta {
+      margin: 0.08rem 0 0;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      height: 28px;
+      padding: 0 0.52rem;
+      border-radius: 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .mini-btn.ok { color: #A7F3D0; border-color: rgba(52, 211, 153, 0.28); background: rgba(52, 211, 153, 0.1); }
+    .mini-btn.shot { color: #FDE68A; border-color: rgba(245, 176, 65, 0.3); background: rgba(245, 176, 65, 0.1); }
+    .mini-btn.del { width: 28px; padding: 0; color: #FCA5A5; background: transparent; border-color: transparent; }
+    .mini-btn.del:hover { background: rgba(240, 93, 94, 0.14); }
+
+    .modal-footer {
+      margin-top: 0.9rem;
+      padding-top: 0.78rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .text-link {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .text-link.warn { color: #FDE68A; }
+    .text-link.danger { color: #FCA5A5; }
+    .text-link:hover { text-decoration: underline; }
+
+    .custom-section-label {
+      margin: 0.9rem 0 0.4rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-subtle);
+    }
+
+    .custom-card-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.55rem;
+      padding: 0.6rem 0.72rem;
+      border-radius: 12px;
+      background: var(--bg-base);
+      border: 1px solid var(--line);
+    }
+
+    .custom-card-text {
+      margin: 0.18rem 0 0;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .custom-card-tags {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ======================================================================
+       TOAST
+       ====================================================================== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 10px);
+      z-index: 80;
+      padding: 0.68rem 1.05rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      max-width: calc(100vw - 2rem);
+      text-align: center;
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ======================================================================
+       ANIMATIONS
+       ====================================================================== */
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cardDeal {
+      0% { opacity: 0; transform: translateY(18px) rotate(-1.6deg) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+    }
+
+    .animate-card-pop {
+      animation: cardDeal 0.32s cubic-bezier(0.18, 1, 0.32, 1) both;
+    }
+
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bombPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+
+    @keyframes boomShake {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      18% { transform: translate(-7px, 5px) scale(1.03); }
+      38% { transform: translate(7px, -5px) scale(1.04); }
+      58% { transform: translate(-5px, -3px) scale(1.02); }
+      78% { transform: translate(5px, 3px) scale(1.01); }
+    }
+
+    .boom-shake {
+      animation: boomShake 0.42s ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-mode="normal" data-level="cielo">
+  <div class="grain" aria-hidden="true"></div>
+
+  <div id="app" class="app">
+    <!-- Persistent Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <button id="backHomeBtn" class="icon-btn hidden" aria-label="Volver al menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="brand-btn" onclick="goHome()">
+          <h1 class="brand-title">NOCHE PICANTE <span class="brand-dot" aria-hidden="true"></span></h1>
+          <p id="headerSubtitle" class="brand-sub">Juegos de fiesta • Sin censura</p>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <button id="soundToggleBtn" class="icon-btn" title="Sonido" aria-label="Activar o silenciar sonido">🔊</button>
+        <button id="playersBtn" class="players-pill" aria-label="Abrir jugadores y marcador">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span id="playersCountBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mode Switch + 4-Level Bar (Cielo / Tierra / Infierno / Mix) -->
+    <section class="controls-panel" aria-label="Controles de intensidad y nivel">
+      <div class="mode-switch">
+        <div id="modeSlider" class="mode-thumb" aria-hidden="true"></div>
+        <button id="modeNormalBtn" class="mode-btn is-active" type="button">Normal 🎉</button>
+        <button id="modeHotBtn" class="mode-btn" type="button">+18 Sin Censura 🔥</button>
+      </div>
+
+      <div class="level-bar" role="group" aria-label="Nivel de intensidad">
+        <button id="levelSkyBtn" data-lvl="cielo" class="level-btn" onclick="setLevel('cielo')">☁️ Cielo</button>
+        <button id="levelEarthBtn" data-lvl="tierra" class="level-btn" onclick="setLevel('tierra')">🌍 Tierra</button>
+        <button id="levelHellBtn" data-lvl="infierno" class="level-btn" onclick="setLevel('infierno')">🔥 Infierno</button>
+        <button id="levelMixBtn" data-lvl="mix" class="level-btn" onclick="setLevel('mix')">🎲 Mix</button>
+      </div>
+
+      <p id="modeHint" class="mood-hint">Modo relajado para reír con todos ✨</p>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+      <span id="toastText">Mensaje</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: HOME MENU                                         -->
+    <!-- ========================================================= -->
+    <main id="viewHome" class="view">
+      <div class="games-grid">
+        <!-- Verdad o Reto (Flagship Hero) -->
+        <button class="game-tile hero" onclick="openGame('tod')">
+          <div class="tile-content">
+            <span class="tile-kicker">Clásico principal</span>
+            <h2 class="tile-title">Verdad o Reto</h2>
+            <p class="tile-desc">Confesiones, besos, prendas y retos sin filtro.</p>
+          </div>
+          <div class="tile-emblem" aria-hidden="true">
+            <svg viewBox="0 0 84 84" width="76" height="76">
+              <g transform="rotate(-12 34 44)">
+                <rect x="14" y="16" width="38" height="54" rx="8" fill="#1E222C" stroke="rgba(255,245,235,0.22)" stroke-width="1.5"/>
+                <text x="33" y="49" text-anchor="middle" fill="rgba(255,245,235,0.75)" font-family="Syne, sans-serif" font-size="18" font-weight="800">V</text>
+              </g>
+              <g transform="rotate(10 50 42)">
+                <rect x="30" y="14" width="38" height="54" rx="8" fill="url(#heroCardGrad)" stroke="rgba(255,245,235,0.34)" stroke-width="1.5"/>
+                <text x="49" y="47" text-anchor="middle" fill="#140C0C" font-family="Syne, sans-serif" font-size="18" font-weight="800">R</text>
+              </g>
+              <defs>
+                <linearGradient id="heroCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:var(--accent)"/>
+                  <stop offset="100%" style="stop-color:var(--accent-2)"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </button>
+
+        <!-- ¿Quién es más probable? -->
+        <button class="game-tile" onclick="openGame('likely')">
+          <div class="tile-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+          </div>
+          <div class="tile-content">
+            <h2 class="tile-title">¿Quién es más probable?</h2>
+            <p class="tile-desc">A la de tres, todos señalan.</p>
+          </div>
+        </button>
+
+        <!-- Yo Nunca Nunca -->
+        <button class="game-tile" onclick="openGame('never')">
+          <div class="tile-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8M12 15v7M6 3h12l-1.5 8.5a4.5 4.5 0 0 1-9 0L6 3z"/></svg>
+          </div>
+          <div class="tile-content">
+            <h2 class="tile-title">Yo Nunca Nunca</h2>
+            <p class="tile-desc">Quien sí lo hizo, bebe o confiesa.</p>
+          </div>
+        </button>
+
+        <!-- La Botella -->
+        <button class="game-tile" onclick="openGame('bottle')">
+          <div class="tile-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v4l3 4v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10l3-4V2z"/><path d="M9 13h6"/></svg>
+          </div>
+          <div class="tile-content">
+            <h2 class="tile-title">La Botella</h2>
+            <p class="tile-desc">Gira y lanza reto o trago.</p>
+          </div>
+        </button>
+
+        <!-- La Bomba -->
+        <button class="game-tile" onclick="openGame('bomb')">
+          <div class="tile-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="7"/><path d="M15.8 8.2L18 6M19 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z"/></svg>
+          </div>
+          <div class="tile-content">
+            <span class="tile-kicker">Rápido</span>
+            <h2 class="tile-title">La Bomba</h2>
+            <p class="tile-desc">Responde y pasa antes del ¡BOOM!</p>
+          </div>
+        </button>
+      </div>
+
+      <button id="openCustomCardBtn" class="custom-bar" type="button">
+        <span class="custom-bar-left">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Cartas personalizadas</span>
+        </span>
+        <span id="customCountBadge" class="count-chip">0</span>
+      </button>
+
+      <footer class="app-footer">
+        Agrega los jugadores en el botón superior para llevar turnos, puntos y La Botella.
+      </footer>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: VERDAD O RETO                                     -->
+    <!-- ========================================================= -->
+    <section id="viewTod" class="view hidden">
+      <div class="player-banner">
+        <div class="player-info">
+          <div id="todPlayerAvatar" class="avatar-disc">😎</div>
+          <div style="min-width:0">
+            <p class="player-label">Turno de</p>
+            <p id="todPlayerName" class="player-name">Todos / Libre</p>
+            <p id="todPlayerStats" class="player-stats">Agrega jugadores para llevar puntos</p>
+          </div>
+        </div>
+        <button class="ghost-btn" onclick="rotatePlayer('tod')">Cambiar</button>
+      </div>
+
+      <div id="todCardBox" class="play-card">
+        <span id="todCornerTop" class="card-corner tl">VR</span>
+        <span id="todCornerBot" class="card-corner br">VR</span>
+
+        <div class="card-meta-row">
+          <span id="todBadge" class="card-badge">Elige tu destino</span>
+          <span id="todLevelTag" class="card-level-chip">☁️ Cielo</span>
+        </div>
+
+        <p id="todText" class="card-text">
+          ¿Prefieres <span class="accent">Verdad</span> o te atreves con un <span class="accent">Reto</span>?
+        </p>
+
+        <div class="deck-footer">
+          <div class="deck-progress"><div id="todProgressFill" class="deck-progress-fill"></div></div>
+          <span id="todDeckCounter" class="deck-count"></span>
+        </div>
+      </div>
+
+      <div class="btn-row-2">
+        <button class="btn-truth" onclick="drawTod('verdad')">🤫 VERDAD</button>
+        <button class="btn-dare" onclick="drawTod('reto')">🔥 RETO</button>
+      </div>
+
+      <div id="todActionRow" class="btn-row-3 hidden">
+        <button class="btn-outcome ok" onclick="completeTod('done')">Cumplido +1</button>
+        <button class="btn-outcome shot" onclick="completeTod('shot')">Castigo 🥃</button>
+        <button class="btn-outcome skip" onclick="completeTod('next')">Siguiente</button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: ¿QUIÉN ES MÁS PROBABLE?                           -->
+    <!-- ========================================================= -->
+    <section id="viewLikely" class="view hidden">
+      <div id="likelyCardBox" class="play-card">
+        <span class="card-corner tl">?</span>
+        <span class="card-corner br">?</span>
+
+        <div class="card-meta-row">
+          <span id="likelyModeTag" class="card-badge">¿Quién es más probable?</span>
+        </div>
+
+        <p id="likelyText" class="card-text">Pulsa el botón para revelar la pregunta.</p>
+        <p class="card-helper">Cuenten hasta 3 y todos señalen al mismo tiempo.</p>
+
+        <div class="deck-footer">
+          <div class="deck-progress"><div id="likelyProgressFill" class="deck-progress-fill"></div></div>
+          <span id="likelyDeckCounter" class="deck-count"></span>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="drawLikely()">SIGUIENTE PREGUNTA</button>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: YO NUNCA NUNCA                                    -->
+    <!-- ========================================================= -->
+    <section id="viewNever" class="view hidden">
+      <div id="neverCardBox" class="play-card">
+        <span class="card-corner tl">YN</span>
+        <span class="card-corner br">YN</span>
+
+        <div class="card-meta-row">
+          <span id="neverModeTag" class="card-badge">Yo Nunca Nunca</span>
+        </div>
+
+        <p id="neverText" class="card-text">Pulsa para sacar la primera carta.</p>
+        <p class="card-helper">Quien sí lo haya hecho toma un sorbo o baja un dedo.</p>
+
+        <div class="deck-footer">
+          <div class="deck-progress"><div id="neverProgressFill" class="deck-progress-fill"></div></div>
+          <span id="neverDeckCounter" class="deck-count"></span>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="drawNever()">SIGUIENTE CARTA</button>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 5: LA BOTELLA                                        -->
+    <!-- ========================================================= -->
+    <section id="viewBottle" class="view bottle-view hidden">
+      <p class="bottle-intro">Toca la botella o pulsa girar. Con jugadores agregados, aparecen en la mesa.</p>
+
+      <div class="bottle-table">
+        <div class="bottle-table-ring" aria-hidden="true"></div>
+        <svg class="bottle-table-ticks" viewBox="0 0 200 200" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="100" y1="6" x2="100" y2="14"/>
+            <line x1="100" y1="186" x2="100" y2="194"/>
+            <line x1="6" y1="100" x2="14" y2="100"/>
+            <line x1="186" y1="100" x2="194" y2="100"/>
+            <line x1="147" y1="18" x2="143" y2="25"/>
+            <line x1="182" y1="53" x2="175" y2="57"/>
+            <line x1="182" y1="147" x2="175" y2="143"/>
+            <line x1="147" y1="182" x2="143" y2="175"/>
+            <line x1="53" y1="182" x2="57" y2="175"/>
+            <line x1="18" y1="147" x2="25" y2="143"/>
+            <line x1="18" y1="53" x2="25" y2="57"/>
+            <line x1="53" y1="18" x2="57" y2="25"/>
+          </g>
+        </svg>
+
+        <div id="bottlePlayersRing" class="bottle-players-ring"></div>
+
+        <button id="bottleSpinTrigger" class="bottle-trigger" onclick="spinBottle()" aria-label="Girar la botella">
+          <svg id="bottleElement" viewBox="0 0 100 220">
+            <defs>
+              <linearGradient id="bottleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:var(--bottle-a)"/>
+                <stop offset="38%" style="stop-color:var(--bottle-b)"/>
+                <stop offset="68%" style="stop-color:var(--bottle-a)"/>
+                <stop offset="100%" style="stop-color:var(--bottle-c)"/>
+              </linearGradient>
+              <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:var(--accent)"/>
+                <stop offset="50%" style="stop-color:#FFF5EA"/>
+                <stop offset="100%" style="stop-color:var(--accent-2)"/>
+              </linearGradient>
+            </defs>
+            <rect x="40" y="6" width="20" height="18" rx="4" fill="url(#capGrad)"/>
+            <path d="M40 24 L60 24 L62 72 L76 98 L76 196 C76 208 66 214 50 214 C34 214 24 208 24 196 L24 98 L38 72 Z" fill="url(#bottleGrad)" stroke="rgba(255,245,235,0.38)" stroke-width="1.4"/>
+            <rect x="28" y="122" width="44" height="52" rx="8" fill="#0F0B0D" fill-opacity="0.88" stroke="rgba(255,245,235,0.28)" stroke-width="1.2"/>
+            <text x="50" y="146" text-anchor="middle" fill="#FAF4EC" font-family="Syne, sans-serif" font-size="10" font-weight="800" letter-spacing="0.5">NOCHE</text>
+            <text x="50" y="160" text-anchor="middle" style="fill:var(--accent)" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="800" letter-spacing="0.8">PICANTE</text>
+            <path d="M35 102 L35 190" stroke="white" stroke-opacity="0.24" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M45 32 L44 68" stroke="white" stroke-opacity="0.3" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="bottleResultBox" class="bottle-result">
+        <p id="bottleResultText" class="bottle-result-title">¿A quién apuntará la botella?</p>
+        <p id="bottlePromptText" class="bottle-prompt hidden"></p>
+        <div id="bottleQuickActions" class="bottle-quick hidden">
+          <button class="bottle-quick-btn" onclick="sendBottleToTod('verdad')">🤫 Verdad</button>
+          <button class="bottle-quick-btn dare" onclick="sendBottleToTod('reto')">🔥 Reto</button>
+        </div>
+      </div>
+
+      <button id="spinBtn" class="btn-primary" onclick="spinBottle()">GIRAR BOTELLA</button>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 6: LA BOMBA                                          -->
+    <!-- ========================================================= -->
+    <section id="viewBomb" class="view hidden">
+      <div id="bombCardBox" class="play-card">
+        <div class="bomb-stage">
+          <svg class="bomb-ring-svg" viewBox="0 0 110 110" aria-hidden="true">
+            <circle class="bomb-ring-track" cx="55" cy="55" r="47"/>
+            <circle id="bombRingFill" class="bomb-ring-fill" cx="55" cy="55" r="47"/>
+          </svg>
+          <div id="bombEmoji" class="bomb-emoji">💣</div>
+        </div>
+
+        <div class="card-meta-row">
+          <span id="bombStatusBadge" class="card-badge">Papa Caliente</span>
+        </div>
+
+        <p id="bombCategoryText" class="card-text">Pulsa "Iniciar Bomba" para ver el tema.</p>
+        <p id="bombHintText" class="card-helper">Di una respuesta rápida y pasa el teléfono antes de que explote.</p>
+      </div>
+
+      <button id="bombActionBtn" class="btn-primary" onclick="startBomb()">INICIAR BOMBA</button>
+    </section>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: JUGADORES Y MARCADOR                               -->
+  <!-- ========================================================= -->
+  <div id="playersModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Jugadores y marcador</h3>
+          <p class="modal-sub">Turnos, puntos por retos y castigos</p>
+        </div>
+        <button class="icon-btn" onclick="closeModal('playersModal')" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="addPlayerForm" class="form-row">
+        <input id="playerNameInput" class="field" type="text" maxlength="18" placeholder="Nombre del jugador..." autocomplete="off" />
+        <button class="btn-add" type="submit">Añadir</button>
+      </form>
+
+      <div id="playersList" class="list-scroll"></div>
+
+      <div class="modal-footer">
+        <button class="text-link warn" onclick="resetScores()">Reiniciar puntos</button>
+        <button class="text-link danger" onclick="clearPlayers()">Borrar todos</button>
+        <button class="ghost-btn" onclick="closeModal('playersModal')">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: CARTAS PERSONALIZADAS                              -->
+  <!-- ========================================================= -->
+  <div id="customCardModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Cartas personalizadas</h3>
+          <p class="modal-sub">Crea y gestiona tus propias verdades, retos o preguntas</p>
+        </div>
+        <button class="icon-btn" onclick="closeModal('customCardModal')" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="customCardForm" class="form-stack">
+        <div class="form-grid-3">
+          <select id="customType" class="field">
+            <option value="verdad">🤫 Verdad</option>
+            <option value="reto">🔥 Reto</option>
+            <option value="likely">🎯 Probable</option>
+            <option value="never">🍺 Yo nunca</option>
+          </select>
+          <select id="customMode" class="field">
+            <option value="normal">Normal</option>
+            <option value="hot">+18</option>
+          </select>
+          <select id="customLevel" class="field">
+            <option value="cielo">☁️ Cielo</option>
+            <option value="tierra">🌍 Tierra</option>
+            <option value="infierno">🔥 Infierno</option>
+          </select>
+        </div>
+
+        <textarea id="customText" class="field" rows="3" maxlength="220" placeholder="Escribe aquí la pregunta o el reto..."></textarea>
+
+        <button class="btn-primary" type="submit" style="height:46px; font-size:0.86rem;">Guardar carta en el mazo</button>
+      </form>
+
+      <p class="custom-section-label">Tus cartas guardadas (<span id="savedCustomCount">0</span>)</p>
+      <div id="customCardsList" class="list-scroll" style="margin-top:0; max-height:24dvh;"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATABASE (Mazos + Escalada Cielo/Tierra/Infierno)
+    // =========================================================================
+    function card(text, level = 'tierra') {
+      return { text, level };
+    }
+
+    const BASE_DATA = {
+      tod: {
+        verdad: {
+          normal: [
+            card("¿Cuál es el mayor oso que has pasado en público?", "cielo"),
+            card("¿Quién de los presentes te cayó mejor la primera vez que lo viste?", "cielo"),
+            card("¿Cuál es tu talento más inútil pero del que estás orgulloso?", "cielo"),
+            card("¿Qué es lo más raro que has buscado en Google esta semana?", "tierra"),
+            card("¿Alguna vez te has arrepentido de cortar con alguien?", "tierra"),
+            card("¿Cuál es tu crush famoso de toda la vida?", "cielo"),
+            card("¿Qué mentira piadosa dices con más frecuencia?", "cielo"),
+            card("¿Si pudieras borrar un recuerdo de tu mente, cuál sería?", "tierra"),
+            card("¿Cuál es la canción que cantas en la ducha a todo pulmón?", "cielo"),
+            card("¿Has revisado alguna vez el teléfono de otra persona sin permiso?", "infierno"),
+            card("¿Qué es lo más caro que has comprado y te arrepientes?", "cielo"),
+            card("¿Quién de este grupo sobrevive menos tiempo en un apocalipsis zombie?", "cielo"),
+            card("¿Cuál ha sido tu peor cita hasta la fecha?", "tierra"),
+            card("¿Alguna vez te han pillado hablando solo?", "cielo"),
+            card("¿Cuál es tu hábito más raro cuando estás solo en casa?", "tierra"),
+            card("¿Qué es lo más infantil que sigues haciendo?", "cielo"),
+            card("¿Te has quedado dormido en clase, el trabajo o una cita?", "cielo"),
+            card("¿Cuál es tu mayor miedo irracional?", "cielo"),
+            card("¿Has fingido estar enfermo para no salir con alguien?", "tierra"),
+            card("¿Cuál es el peor regalo que te han dado y dijiste que te encantó?", "cielo"),
+            card("¿Qué aplicación usas más horas al día según tu teléfono?", "cielo"),
+            card("¿Has contado un secreto que te pidieron guardar bajo juramento?", "infierno"),
+            card("¿Quién de aquí sería el peor compañero de piso?", "tierra"),
+            card("¿Cuál ha sido la excusa más mala que has inventado para llegar tarde?", "cielo"),
+            card("¿Alguna vez te ha gustado la pareja de un amigo?", "infierno"),
+            card("¿Cuál es la cosa más loca que has hecho por aburrimiento?", "tierra"),
+            card("¿Has enviado un mensaje hablando mal de alguien a esa misma persona?", "infierno"),
+            card("¿Cuál es tu comida secreta que te da vergüenza admitir que te encanta?", "cielo"),
+            card("¿Alguna vez has llorado viendo un comercial o un video de perritos?", "cielo"),
+            card("¿Qué película que todos aman a ti te parece aburridísima?", "cielo"),
+            card("¿Has fingido que sabías de un tema para quedar bien en una conversación?", "cielo"),
+            card("¿Cuál es el apodo más vergonzoso que te han puesto en tu vida?", "cielo"),
+            card("¿Quién de este grupo crees que sería el primero en hacerse famoso?", "cielo"),
+            card("¿Alguna vez te has escapado de tu casa para ir a una fiesta?", "tierra"),
+            card("¿Cuál es el último mensaje que enviaste y a quién?", "tierra")
+          ],
+          hot: [
+            // --- CIELO (+18 ligero) ---
+            card("¿Cuál es tu mayor debilidad o lo que más rápido te conquista?", "cielo"),
+            card("¿A qué edad diste tu primer beso y qué tan bueno o malo fue?", "cielo"),
+            card("¿Cuál es la parte del cuerpo que primero miras en una persona?", "cielo"),
+            card("¿Prefieres dar el primer paso o que te conquisten a ti?", "cielo"),
+            card("¿Has fingido un mensaje equivocado para hablarle a alguien que te gustaba?", "cielo"),
+            card("¿Qué canción pondrías para una noche inolvidable?", "cielo"),
+            card("¿A quién de los presentes le darías un masaje ahora mismo?", "cielo"),
+            card("¿Has stalkeado a alguien por más de 10 minutos hoy?", "cielo"),
+            card("¿Cuál es tu puntuación del 1 al 10 como besador/a y por qué?", "cielo"),
+
+            // --- TIERRA (+18 picante) ---
+            card("¿Con quién de los presentes tendrías una cita secreta esta misma noche?", "tierra"),
+            card("¿Has besado a alguien solo para darle celos a otra persona?", "tierra"),
+            card("¿Cuántos días es lo máximo que has aguantado sin besar a alguien que te gusta?", "tierra"),
+            card("¿Qué es lo más atrevido que te han pedido en una cita?", "tierra"),
+            card("¿Con quién de aquí harías una escena de película romántica?", "tierra"),
+            card("¿Qué es lo más loco que has hecho por atracción física?", "tierra"),
+            card("¿Has tenido un romance de verano o de una sola noche?", "tierra"),
+            card("¿Cuál es tu 'red flag' favorita que siempre ignoras porque te gusta demasiado?", "tierra"),
+            card("¿Has besado a un amigo/a y luego fingieron que no pasó nada?", "tierra"),
+            card("¿Cuál es la mentira más grande que has dicho para no ir a casa de alguien?", "tierra"),
+            card("¿Si tuvieras que elegir a alguien de aquí para quedar encerrado en un ascensor, a quién eliges?", "tierra"),
+
+            // --- INFIERNO (+18 adultos, sin filtro, mood de fiesta) ---
+            card("¿Cuál es tu fantasía sexual más atrevida que todavía no te has animado a cumplir?", "infierno"),
+            card("¿Cuál ha sido el lugar más arriesgado o prohibido donde has tenido sexo (o estuviste a punto)?", "infierno"),
+            card("¿Qué es lo más salvaje que has hecho en una sola noche con alguien que acababas de conocer?", "infierno"),
+            card("¿Alguna vez has enviado nudes o un audio bien caliente? ¿Cómo salió?", "infierno"),
+            card("¿Cuál es tu postura o fetiche favorito que casi nunca admites en voz alta?", "infierno"),
+            card("¿Has tenido intimidad en un carro, un baño, una fiesta o casa ajena donde casi te descubren? Cuenta detalles.", "infierno"),
+            card("¿Qué es lo que más rápido te prende al segundo y qué te corta el rollo de inmediato?", "infierno"),
+            card("¿Alguna vez has fingido un orgasmo o has terminado rapidísimo y pretendiste que no pasó nada?", "infierno"),
+            card("¿Has hecho sexting con alguien prohibido (ex de un amigo, compañero, jefe, etc.)?", "infierno"),
+            card("¿Te has grabado alguna vez en la intimidad o te dejarías grabar si hay confianza?", "infierno"),
+            card("¿Con qué persona de tu pasado volverías a la cama hoy mismo sin pensarlo dos veces?", "infierno"),
+            card("¿Cuál es la mentira más descarada que has dicho en la cama o sobre tu historial sexual?", "infierno"),
+            card("¿Qué es lo más sucio o comprometedor que tienes ahora mismo en tu galería o carpeta oculta?", "infierno"),
+            card("¿Has salido o te has acostado con dos personas diferentes en la misma semana (o el mismo día)?", "infierno"),
+            card("¿Con quién de esta habitación te irías ahora mismo a un cuarto privado sin que nadie pregunte nada?", "infierno"),
+            card("¿Has tenido fantasías sexuales o sueños subidos de tono con alguien que está sentado aquí hoy?", "infierno"),
+            card("¿Quién de este grupo crees que es el más salvaje en la cama y por qué?", "infierno"),
+            card("¿A quién de aquí le harías un striptease o le mandarías una foto prohibida si te retaran?", "infierno"),
+            card("¿Alguna vez te has acostado con alguien y al día siguiente te dio vergüenza admitirlo?", "infierno"),
+            card("¿Cuál es el secreto más sucio de tu historial de fiestas o ligues que nadie en este grupo sabe?", "infierno"),
+            card("¿Quién de este grupo crees que besa mejor y con quién comprobarías si es cierto?", "infierno"),
+            card("¿Qué fantasía o juego sexual te da pena pedir en la cama, pero te mueres de ganas de probar?", "infierno"),
+            card("¿Cuál ha sido la noche más intensa y sudorosa de tu vida y qué la hizo inolvidable?", "infierno"),
+            card("¿Qué parte de tu cuerpo es tu punto débil absoluto cuando se apagan las luces?", "infierno"),
+            card("¿Te gustaría probar juguetes, disfraces, ataduras suaves o hacerlo en un lugar nuevo? Di cuál.", "infierno"),
+            card("¿Qué frase sucia te vuelve loco/a que te digan al oído en pleno momento?", "infierno"),
+            card("¿Prefieres dominar, que te dominen o ir turnándose? Da un ejemplo sin filtro.", "infierno")
+          ]
+        },
+        reto: {
+          normal: [
+            card("Imita a alguien de este grupo durante 30 segundos sin decir su nombre.", "cielo"),
+            card("Canta el coro de tu canción favorita sin música y con mucho sentimiento.", "cielo"),
+            card("Deja que el grupo elija el próximo emoji que debes enviarle a tu contacto número 5.", "tierra"),
+            card("Habla con acento extranjero (argentino, español, mexicano o italiano) por 2 rondas.", "cielo"),
+            card("Baila como si estuvieras en un club a las 4 AM durante 20 segundos.", "cielo"),
+            card("Muestra la última foto que te tomaste con la cámara frontal.", "tierra"),
+            card("Haz 10 sentadillas mientras dices el abecedario al revés (o intentas).", "cielo"),
+            card("Lee en voz alta el último mensaje de texto que recibiste.", "infierno"),
+            card("Cuenta un chiste malo; si nadie se ríe, tomas un sorbo o haces un castigo.", "cielo"),
+            card("Deja que la persona de tu derecha te haga un peinado nuevo durante 1 minuto.", "cielo"),
+            card("Envía un audio de 5 segundos diciendo 'Te extraño' a tu mejor amigo/a.", "tierra"),
+            card("Haz una pose de pasarela y camina por el salón como modelo.", "cielo"),
+            card("Quédate sin parpadear durante 30 segundos mientras alguien te hace muecas.", "cielo"),
+            card("Intenta lamerte el codo durante 10 segundos.", "cielo"),
+            card("Di 5 cualidades buenas de la persona que tienes enfrente.", "cielo"),
+            card("Cambia tu nombre en WhatsApp o Instagram por un apodo gracioso por 1 hora.", "tierra"),
+            card("Actúa como un vendedor de telemarketing intentando vender tu zapato.", "cielo"),
+            card("Habla solo susurrando durante los próximos 2 turnos.", "cielo"),
+            card("Haz la mejor imitación de un personaje de película que se te ocurra.", "cielo"),
+            card("Muestra tu historial de búsquedas recientes en YouTube o TikTok.", "infierno"),
+            card("Sostén una plancha abdominal durante 20 segundos.", "cielo"),
+            card("Deja que el grupo elija una palabra prohibida; si la dices en 10 min, pagas trago.", "tierra"),
+            card("Haz una declaración dramática de novela a una silla o almohada.", "cielo"),
+            card("Baila la Macarena o un baile viral sin reírte.", "cielo"),
+            card("Pide un vaso de agua o bebida con la voz más grave que puedas.", "cielo"),
+            card("Intenta hacer reír a la persona a tu izquierda en menos de 20 segundos.", "cielo"),
+            card("Di un trabalenguas rápido tres veces seguidas sin equivocarte.", "cielo"),
+            card("Cierra los ojos y adivina a dos personas del grupo solo tocando sus manos.", "tierra"),
+            card("Actúa como robot hasta que vuelva a ser tu turno.", "cielo"),
+            card("Tómate una selfie grupal haciendo la cara más fea posible.", "cielo")
+          ],
+          hot: [
+            // --- CIELO (+18 ligero) ---
+            card("Duelo de miradas: ponte frente a quien elijas a un palmo de distancia; el primero que parpadee o se ría paga trago.", "cielo"),
+            card("Foto de ángulo: tómate una selfie con pose de modelo y mirada intensa con el teléfono del grupo; bórrala al terminar.", "cielo"),
+            card("Dale un beso en la mejilla o en el cuello a la persona que tengas a la izquierda.", "cielo"),
+            card("Haz contacto visual intenso con la persona de enfrente por 30 segundos sin reírte.", "cielo"),
+            card("Deja que la persona de tu derecha elija a alguien a quien debes enviarle un '👀'.", "cielo"),
+            card("Imita tu mejor cara seductora y mantén la pose para una foto rápida.", "cielo"),
+            card("Haz un masaje en los hombros de 30 segundos a quien esté sentado a tu lado.", "cielo"),
+            card("Dale un beso en la mano como en película clásica a dos personas del grupo.", "cielo"),
+            card("Da 3 halagos bien coquetos seguidos a la persona más cercana a ti.", "cielo"),
+            card("Cambia de asiento y siéntate junto a tu persona favorita de la noche.", "cielo"),
+            card("Deja que la persona a tu izquierda dibuje un corazón en tu brazo o mano.", "cielo"),
+
+            // --- TIERRA (+18 picante) ---
+            card("Prenda por turno: quítate una prenda a elección del grupo y mantente así durante 2 rondas.", "tierra"),
+            card("Pose de espejo: imita durante 20 segundos la pose más provocadora o segura que te marque la persona a tu derecha.", "tierra"),
+            card("Susurro al oído: acércate al oído de la persona que votes como la más atractiva y dile una frase de doble sentido.", "tierra"),
+            card("Elección de prenda ajena: elige una prenda de otra persona para que la use al revés durante 1 ronda (o castigo).", "tierra"),
+            card("Estado temporal: cambia tu estado o foto de WhatsApp por una frase enigmática durante 10 minutos.", "tierra"),
+            card("Siéntate en las piernas de alguien elegido por el grupo durante 1 turno.", "tierra"),
+            card("Quítate una prenda o accesorio (zapatos, reloj, gorra, chaqueta) por 3 rondas.", "tierra"),
+            card("Dale un abrazo muy largo y apretado (15 segundos) a la persona que te parezca más atractiva aquí.", "tierra"),
+            card("Léele un mensaje coqueto ficticio mirando directamente a los ojos a alguien del grupo.", "tierra"),
+            card("Deja que alguien del grupo te sople en el cuello o te dé un beso en la mano.", "tierra"),
+            card("Intercambia una prenda o accesorio con la persona que tengas enfrente.", "tierra"),
+            card("Dile a cada persona del grupo una razón por la que saldrías con ella.", "tierra"),
+            card("Recrea una escena de telenovela apasionada con la persona a tu derecha.", "tierra"),
+            card("Habla con voz seductora durante tus próximos 2 turnos.", "tierra"),
+
+            // --- INFIERNO (+18 adultos, sin filtro, mood de fiesta) ---
+            card("Doble prenda: quítate 2 prendas (o una prenda principal si te atreves) durante las próximas 2 rondas, o toma 3 tragos.", "infierno"),
+            card("Body shot de fiesta: deja que alguien que acepte tome un trago o recoja sal/hielo directamente de tu cuello o clavícula.", "infierno"),
+            card("Striptease exprés: baila de forma bien sensual durante 20 segundos quitándote una prenda exterior despacio frente al grupo.", "infierno"),
+            card("Audio prohibido: graba una nota de voz de 5 segundos diciendo una frase bien caliente con tu voz más sexy y reprodúcela al grupo.", "infierno"),
+            card("Sexting sin filtro: escribe un mensaje bien atrevido para tu crush o último match; muéstralo al grupo (y decide si lo envías o pagas 3 tragos).", "infierno"),
+            card("Beso en el cuello: dale un beso lento y húmedo en el cuello a la persona que elijas (solo si ambos aceptan; si no, doble castigo).", "infierno"),
+            card("Manos quietas: siéntate en las piernas de alguien que acepte durante toda una ronda mientras siguen jugando y tomando.", "infierno"),
+            card("Tensión total: acerca tu cara a milímetros de los labios de quien elijas durante 15 segundos sin tocarlos ni reírte.", "infierno"),
+            card("Muestra lo oculto: enseña el último DM picante de Instagram o WhatsApp que enviaste o recibiste (o bebe 3 tragos seguidos).", "infierno"),
+            card("Simulación de bar: seduce durante 20 segundos a quien te señale el grupo usando solo miradas, postura y una frase sin censura.", "infierno"),
+            card("Sin manos: toma un trago completo desde el vaso que sostenga otra persona sin usar tus manos ni derramar nada.", "infierno"),
+            card("Pose +18: quédate una prenda menos (dentro de tu comodidad) y sostén tu pose más provocadora durante 15 segundos.", "infierno"),
+            card("Ruleta del beso: dale un beso de 5 segundos en la comisura, cuello o un pico rápido a quien esté enfrente (si ambos aceptan; si no, ambos beben doble).", "infierno"),
+            card("Lap dance de fiesta: haz 15 segundos de baile sensual encima o frente a la persona del grupo que acepte sentarse al centro.", "infierno"),
+            card("Intercambio caliente: quítate una prenda y cámbiala por una de la persona que elijas durante 2 rondas seguidas.", "infierno"),
+            card("Hielo viajero: pasa un cubo de hielo desde el cuello hasta la clavícula o el brazo de alguien que acepte usando solo los labios o sin manos.", "infierno"),
+            card("Confesión sin rodeos: mira fijo y toca la mano de la persona con la que tendrías sexo hoy mismo si no hubiera consecuencias. Si te niegas, 3 tragos.", "infierno"),
+            card("Susurro prohibido: pégate al oído de quien votes más atractivo/a y dile exactamente qué le harías si estuvieran solos.", "infierno"),
+            card("Ronda de besos: elige hasta 3 personas (que acepten) y dale un beso distinto a cada una: mano, mejilla cerca de la boca y cuello.", "infierno"),
+            card("Beso de película: date un beso apasionado con lengua durante 15 segundos con quien elijas si ambos aceptan (o paguen doble trago).", "infierno"),
+            card("Mordida suave: besa lentamente desde la mandíbula hasta el cuello de la persona que elijas (si acepta) y termina con una mordidita suave en la oreja.", "infierno"),
+            card("Control total: cierra los ojos y deja que quien elijas (si acepta) guíe tus manos por donde quiera (por encima de la ropa) durante 20 segundos.", "infierno"),
+            card("Promesa de medianoche: dile al oído a la persona que elijas exactamente qué le harías si se quedaran solos esta noche, sin ahorrarte detalles.", "infierno"),
+            card("Masaje con tensión: hazle un masaje lento en la espalda baja o los muslos a quien acepte durante 30 segundos usando solo las yemas de los dedos.", "infierno"),
+            card("Tortura dulce: besa y sopla suavemente el cuello de alguien que acepte por 20 segundos sin besarle los labios ni usar las manos.", "infierno"),
+            card("Desvestir con estilo: deja que la persona que elijas (si acepta) te quite una prenda o te desabotone parte de la ropa usando solo una mano.", "infierno")
+          ]
+        }
+      },
+      likely: {
+        normal: [
+          card("¿Quién es más probable que llegue tarde a su propia boda?", "cielo"),
+          card("¿Quién es más probable que se gaste todo el sueldo en comida a domicilio?", "cielo"),
+          card("¿Quién es más probable que pierda el teléfono estando dentro de su casa?", "cielo"),
+          card("¿Quién es más probable que se haga viral por un meme?", "cielo"),
+          card("¿Quién es más probable que adopte 5 perros o gatos sin avisar?", "cielo"),
+          card("¿Quién es más probable que se quede dormido primero en esta fiesta?", "cielo"),
+          card("¿Quién es más probable que olvide el cumpleaños de su mejor amigo?", "tierra"),
+          card("¿Quién es más probable que sobreviva en una isla desierta?", "cielo"),
+          card("¿Quién es más probable que se ría en el momento más inapropiado?", "tierra"),
+          card("¿Quién es más probable que se vaya a vivir a otro país de un día para otro?", "tierra"),
+          card("¿Quién es más probable que termine hablando con un desconocido por horas?", "cielo"),
+          card("¿Quién es más probable que rompa algo hoy por accidente?", "tierra"),
+          card("¿Quién es más probable que cante en karaoke aunque desafine horrible?", "cielo"),
+          card("¿Quién es más probable que nunca responda los mensajes de WhatsApp?", "cielo"),
+          card("¿Quién es más probable que se haga millonario con una idea loca?", "tierra"),
+          card("¿Quién es más probable que llore viendo una película animada?", "cielo"),
+          card("¿Quién es más probable que se enamore del personaje ficticio de una serie?", "cielo"),
+          card("¿Quién es más probable que se equivoque de tren, bus o dirección?", "cielo"),
+          card("¿Quién es más probable que organice la próxima fiesta?", "cielo"),
+          card("¿Quién es más probable que se quede sin batería a mitad de la noche?", "cielo"),
+          card("¿Quién es más probable que compre algo completamente inútil por internet?", "cielo"),
+          card("¿Quién es más probable que sea arrestado por una tontería?", "infierno"),
+          card("¿Quién es más probable que gane un reality show?", "tierra"),
+          card("¿Quién es más probable que se convierta en chef famoso?", "cielo"),
+          card("¿Quién es más probable que cuente un chiste que nadie entienda?", "cielo")
+        ],
+        hot: [
+          // --- CIELO (+18 ligero) ---
+          card("¿Quién es más probable que haga el primer movimiento sin pensarlo?", "cielo"),
+          card("¿Quién es más probable que se enamore en menos de 24 horas?", "cielo"),
+          card("¿Quién es más probable que se case primero de todo el grupo?", "cielo"),
+          card("¿Quién es más probable que stalkee al crush de hace 3 años?", "cielo"),
+          card("¿Quién es más probable que mande el primer mensaje coqueto por Instagram?", "cielo"),
+          card("¿Quién es más probable que se quede hablando en un balcón toda la noche con alguien?", "cielo"),
+
+          // --- TIERRA (+18 picante) ---
+          card("¿Quién es más probable que se bese con alguien esta misma noche?", "tierra"),
+          card("¿Quién es más probable que envíe un mensaje coqueto a la persona equivocada?", "tierra"),
+          card("¿Quién es más probable que termine con dos crushes al mismo tiempo?", "tierra"),
+          card("¿Quién es más probable que haya tenido un romance en un viaje?", "tierra"),
+          card("¿Quién es más probable que se ponga celoso/a más rápido?", "tierra"),
+          card("¿Quién es más probable que mienta sobre cuántas citas ha tenido?", "tierra"),
+          card("¿Quién es más probable que acepte un reto muy picante sin dudarlo?", "tierra"),
+          card("¿Quién es más probable que dé el mejor beso de la habitación?", "tierra"),
+          card("¿Quién es más probable que tenga un crush con alguien mucho mayor?", "tierra"),
+          card("¿Quién es más probable que olvide cómo se llama la persona con la que está saliendo?", "tierra"),
+          card("¿Quién es más probable que tenga el historial de citas más caótico?", "tierra"),
+
+          // --- INFIERNO (+18 adultos, sin filtro, mood de fiesta) ---
+          card("¿Quién es más probable que desaparezca de la fiesta con alguien y no vuelva en toda la noche?", "infierno"),
+          card("¿Quién es más probable que tenga sexo en el lugar más arriesgado o prohibido?", "infierno"),
+          card("¿Quién es más probable que mande nudes o un audio bien caliente hoy a las 3 AM?", "infierno"),
+          card("¿Quién es más probable que haya tenido una fantasía sexual con alguien de esta habitación?", "infierno"),
+          card("¿Quién es más probable que termine en un trío o en una situación bien salvaje este año?", "infierno"),
+          card("¿Quién es más probable que se acueste con alguien cuyo nombre ni siquiera recuerda?", "infierno"),
+          card("¿Quién es más probable que tenga la carpeta oculta más comprometedora del grupo?", "infierno"),
+          card("¿Quién es más probable que sea el más dominante y atrevido en la cama?", "infierno"),
+          card("¿Quién es más probable que se meta en un baño o un carro con alguien en plena fiesta?", "infierno"),
+          card("¿Quién es más probable que vuelva con su ex solo por la química en la cama?", "infierno"),
+          card("¿Quién es más probable que se grabe en la intimidad (o ya lo haya hecho)?", "infierno"),
+          card("¿Quién es más probable que haga un striptease o lap dance si le suben la música y dos tragos?", "infierno"),
+          card("¿Quién es más probable que haya tenido intimidad con dos personas distintas en menos de 24 horas?", "infierno"),
+          card("¿Quién es más probable que use juguetes, disfraces o ataduras sin darle nada de pena?", "infierno"),
+          card("¿Quién es más probable que se quede sin ropa interior antes de terminar la noche?", "infierno"),
+          card("¿Quién es más probable que ligue con alguien totalmente prohibido (ex de un conocido, jefe, etc.)?", "infierno"),
+          card("¿Quién es más probable que confiese su fetiche más raro después de dos tragos?", "infierno"),
+          card("¿Quién es más probable que envíe un mensaje de sexting a la persona equivocada?", "infierno")
+        ]
+      },
+      never: {
+        normal: [
+          card("Yo nunca nunca he fingido estar dormido para no hablar con alguien.", "cielo"),
+          card("Yo nunca nunca me he equivocado de persona y la saludé por la calle.", "cielo"),
+          card("Yo nunca nunca he revisado los mensajes de alguien a escondidas.", "infierno"),
+          card("Yo nunca nunca he mentido sobre mi edad.", "cielo"),
+          card("Yo nunca nunca he roto algo en casa de un amigo y lo escondí.", "tierra"),
+          card("Yo nunca nunca he cantado frente al espejo usando un cepillo como micrófono.", "cielo"),
+          card("Yo nunca nunca me he reído tan fuerte que escupí la bebida.", "cielo"),
+          card("Yo nunca nunca he entrado a una fiesta sin estar invitado.", "tierra"),
+          card("Yo nunca nunca he dicho 'ya voy saliendo' cuando ni me había bañado.", "cielo"),
+          card("Yo nunca nunca he buscado mi propio nombre en Google.", "cielo"),
+          card("Yo nunca nunca he comido algo que se me cayó al suelo (regla de los 5 segundos).", "cielo"),
+          card("Yo nunca nunca he perdido mis llaves o billetera por más de un día.", "cielo"),
+          card("Yo nunca nunca he bloqueado a un familiar en redes sociales.", "tierra"),
+          card("Yo nunca nunca he llorado por un final de serie o videojuego.", "cielo"),
+          card("Yo nunca nunca he mandado un audio de más de 5 minutos.", "cielo"),
+          card("Yo nunca nunca he fingido saber de una película que jamás vi.", "cielo"),
+          card("Yo nunca nunca me he quedado dormido en el transporte público y me pasé de parada.", "cielo"),
+          card("Yo nunca nunca he puesto un 'jaja' estando completamente serio.", "cielo"),
+          card("Yo nunca nunca he espiado a un vecino por la ventana.", "tierra"),
+          card("Yo nunca nunca he cancelado un plan a último minuto para quedarme en pijama.", "cielo"),
+          card("Yo nunca nunca me he golpeado el dedo chiquito del pie y dije groserías.", "cielo"),
+          card("Yo nunca nunca he salido en pijama a la tienda o a recibir un pedido.", "cielo"),
+          card("Yo nunca nunca he enviado un mensaje al grupo equivocado.", "tierra"),
+          card("Yo nunca nunca he repetido ropa dos días seguidos sin que nadie lo note.", "cielo"),
+          card("Yo nunca nunca he hecho trampa en un juego de mesa.", "cielo")
+        ],
+        hot: [
+          // --- CIELO (+18 ligero) ---
+          card("Yo nunca nunca he dado mi número falso a alguien que me cayó mal.", "cielo"),
+          card("Yo nunca nunca he tenido una cita que salió terriblemente mal y me escapé.", "cielo"),
+          card("Yo nunca nunca he dejado en visto a alguien a propósito para hacerme el interesante.", "cielo"),
+          card("Yo nunca nunca he besado en un lugar público lleno de gente.", "cielo"),
+          card("Yo nunca nunca me he sentido atraído/a por alguien que no era mi tipo.", "cielo"),
+          card("Yo nunca nunca he coqueteado con el/la bartender o mesero/a.", "cielo"),
+
+          // --- TIERRA (+18 picante) ---
+          card("Yo nunca nunca he besado a alguien de este grupo.", "tierra"),
+          card("Yo nunca nunca he vuelto con un ex después de jurar que no lo haría.", "tierra"),
+          card("Yo nunca nunca me he arrepentido de un beso al día siguiente.", "tierra"),
+          card("Yo nunca nunca he besado a alguien cuyo nombre no me sabía.", "tierra"),
+          card("Yo nunca nunca he stalkeado al ex de mi actual crush.", "tierra"),
+          card("Yo nunca nunca he fingido estar borracho/a para atreverme a hacer algo.", "tierra"),
+          card("Yo nunca nunca he recibido un mensaje de un ex a las 2 AM.", "tierra"),
+          card("Yo nunca nunca me he enamorado de alguien muy cercano.", "tierra"),
+          card("Yo nunca nunca he guardado un secreto romántico durante meses.", "tierra"),
+          card("Yo nunca nunca he despertado sin recordar bien parte de la noche anterior.", "tierra"),
+
+          // --- INFIERNO (+18 adultos, sin filtro, mood de fiesta) ---
+          card("Yo nunca nunca he tenido sexo en una primera cita o con alguien que conocí esa misma noche.", "infierno"),
+          card("Yo nunca nunca he enviado nudes o un video bien caliente por chat.", "infierno"),
+          card("Yo nunca nunca he tenido sexo en un carro, un baño, una playa o un lugar donde casi me descubren.", "infierno"),
+          card("Yo nunca nunca he tenido una fantasía sexual con alguien que está aquí ahora mismo.", "infierno"),
+          card("Yo nunca nunca he fingido un orgasmo o me he ido corriendo después del encuentro.", "infierno"),
+          card("Yo nunca nunca me he acostado con dos personas distintas en la misma semana (o el mismo día).", "infierno"),
+          card("Yo nunca nunca he hecho sexting o una videollamada sexual en pleno horario de trabajo o estudio.", "infierno"),
+          card("Yo nunca nunca he salido de casa con una excusa solo para ir directo a la cama con alguien.", "infierno"),
+          card("Yo nunca nunca he besado o me he acostado con un ex a escondidas de todos.", "infierno"),
+          card("Yo nunca nunca he probado juguetes, disfraces, esposas o algo fuera de lo común en la cama.", "infierno"),
+          card("Yo nunca nunca he tenido un encuentro sexual en casa ajena mientras había gente cerca.", "infierno"),
+          card("Yo nunca nunca he borrado un chat o una carpeta completa de fotos para que nadie la descubriera.", "infierno"),
+          card("Yo nunca nunca he enviado una foto o mensaje subido de tono a la persona equivocada.", "infierno"),
+          card("Yo nunca nunca he dejado una marca (chupetón o arañazo) que tocó esconder al día siguiente.", "infierno"),
+          card("Yo nunca nunca me he grabado o me han grabado en la intimidad.", "infierno"),
+          card("Yo nunca nunca he despertado en una cama que no era la mía sin acordarme bien de cómo llegué.", "infierno"),
+          card("Yo nunca nunca he hecho un trío o he pensado seriamente en aceptar uno.", "infierno"),
+          card("Yo nunca nunca he tenido sexo sin volver a hablar con esa persona al día siguiente.", "infierno")
+        ]
+      },
+      bomb: {
+        normal: [
+          card("Cosas que encuentras en una cocina", "cielo"),
+          card("Marcas de teléfonos o tecnología", "cielo"),
+          card("Países de América o Europa", "cielo"),
+          card("Películas famosas de acción o comedia", "cielo"),
+          card("Cosas que llevas en un viaje a la playa", "cielo"),
+          card("Sabores de helado", "cielo"),
+          card("Excusas típicas para llegar tarde", "cielo"),
+          card("Superhéroes o villanos", "cielo"),
+          card("Canciones para cantar en karaoke", "cielo"),
+          card("Animales que empiezan con una vocal", "cielo"),
+          card("Cosas que haces cuando no tienes internet", "tierra"),
+          card("Frutas o verduras rojas/verdes", "cielo"),
+          card("Videojuegos famosos", "cielo"),
+          card("Cosas que siempre se pierden en casa", "cielo"),
+          card("Series de Netflix o streaming", "cielo"),
+          card("Deportes que se juegan con pelota", "cielo"),
+          card("Capitales del mundo", "cielo"),
+          card("Profesiones donde se usa uniforme", "cielo"),
+          card("Comidas rápidas favoritas", "cielo"),
+          card("Razones para cancelar una cita", "tierra")
+        ],
+        hot: [
+          // --- CIELO (+18 ligero) ---
+          card("Canciones para una noche romántica", "cielo"),
+          card("Cosas que te matan las ganas en una cita", "cielo"),
+          card("Apodos cariñosos o cursis", "cielo"),
+          card("Mentiras que dices cuando te gusta alguien", "cielo"),
+          card("Cosas que siempre hay en un bolso o cartera", "cielo"),
+          card("Frases para romper el hielo en un bar", "cielo"),
+          card("Tipos de tragos o cócteles", "cielo"),
+          card("Cosas que revisas antes de una cita", "cielo"),
+          card("Señales de que alguien te está coqueteando", "cielo"),
+
+          // --- TIERRA (+18 picante) ---
+          card("Lugares para dar un beso apasionado", "tierra"),
+          card("Excusas para ir a casa de alguien", "tierra"),
+          card("Red flags en una relación o cita", "tierra"),
+          card("Cosas que haces a las 3 AM", "tierra"),
+          card("Mensajes típicos de un ex", "tierra"),
+          card("Razones por las que terminaste con un ex", "tierra"),
+          card("Accesorios o prendas que suben la temperatura", "tierra"),
+          card("Celebridades que serían tu crush prohibido", "tierra"),
+
+          // --- INFIERNO (+18 adultos, sin filtro, mood de fiesta) ---
+          card("Posturas o posiciones sexuales", "infierno"),
+          card("Partes del cuerpo donde te encanta que te besen o muerdan", "infierno"),
+          card("Lugares arriesgados o prohibidos para tener sexo", "infierno"),
+          card("Cosas que matan las ganas en pleno acto", "infierno"),
+          card("Frases calientes para decir al oído", "infierno"),
+          card("Fetiches o fantasías más comunes", "infierno"),
+          card("Juguetes, accesorios o productos para adultos", "infierno"),
+          card("Excusas para salir de una fiesta e irse con alguien", "infierno"),
+          card("Cosas que siempre se rompen, pierden o ensucian en la cama", "infierno"),
+          card("Sonidos o gestos que delatan que alguien la está pasando bien", "infierno"),
+          card("Disfraces o juegos de rol picantes", "infierno"),
+          card("Mensajes de sexting que nunca fallan", "infierno"),
+          card("Lugares de la casa donde lo harías menos en la cama", "infierno"),
+          card("Cosas que haces después del sexo", "infierno"),
+          card("Señales claras de que esa noche sí o sí pasa algo", "infierno"),
+          card("Personas prohibidas con las que nadie debería liarse", "infierno"),
+          card("Prendas que se quitan primero cuando sube la temperatura", "infierno"),
+          card("Castigos bien picantes para quien pierda en esta fiesta", "infierno")
+        ]
+      },
+      bottlePrompts: {
+        normal: [
+          card("¡Beso en la mejilla o choque de manos con la persona a tu derecha!", "cielo"),
+          card("Cuenta un chiste o anécdota rápida.", "cielo"),
+          card("Todos brindan contigo: ¡Salud!", "cielo"),
+          card("Elige a alguien para responder una pregunta rápida.", "cielo"),
+          card("Muestra tu última foto en el teléfono.", "tierra"),
+          card("Haz una pose épica de superhéroe por 5 segundos.", "cielo"),
+          card("Reparte 2 tragos a quien tú quieras del grupo.", "tierra"),
+          card("Toma un sorbo y di una verdad sobre ti.", "cielo"),
+          card("Elige a dos personas para que se den un abrazo.", "cielo"),
+          card("Puedes pasar el turno a alguien o cumplir un Reto.", "tierra"),
+          card("Canta una línea de una canción de moda.", "cielo"),
+          card("Dile un cumplido sincero a quien esté enfrente de ti.", "cielo"),
+          card("Imita el sonido de un animal ahora mismo.", "cielo"),
+          card("Tómate un trago sin usar la mano dominante.", "tierra"),
+          card("¡Comodín! Elige tú si quieres Verdad o Reto.", "infierno")
+        ],
+        hot: [
+          // --- CIELO (+18 ligero) ---
+          card("Haz contacto visual de 15 segundos con quien tú elijas sin reír.", "cielo"),
+          card("Pasa un sorbo o un brindis cruzado con la persona de enfrente.", "cielo"),
+          card("Dale un masaje de 20 segundos en los hombros a alguien del grupo.", "cielo"),
+          card("Cambia de lugar y siéntate junto a quien tú quieras.", "cielo"),
+          card("Haz tu mejor pose con mirada intensa durante 10 segundos.", "cielo"),
+
+          // --- TIERRA (+18 picante) ---
+          card("¡Beso en la mejilla, cuello o comisura! Tú decides qué tan atrevido.", "tierra"),
+          card("Susúrrale un secreto al oído a la persona de tu izquierda.", "tierra"),
+          card("Reparte 3 tragos o dale un abrazo muy pegado a quien elijas.", "tierra"),
+          card("Quítate una prenda o accesorio pequeño por 2 rondas.", "tierra"),
+          card("Envía un emoji coqueto a la persona que elija el grupo.", "tierra"),
+          card("Toma 2 tragos o dale un beso en la mano a dos personas.", "tierra"),
+
+          // --- INFIERNO (+18 adultos, sin filtro, mood de fiesta) ---
+          card("Beso con regla: dale un beso en el cuello o un pico de 5 segundos a quien te apuntó (si ambos aceptan; si no, doble trago).", "infierno"),
+          card("Body shot: deja que quien giró la botella (o quien acepte) tome un sorbo o recoja sal/hielo desde tu cuello o clavícula.", "infierno"),
+          card("Lap dance de 15 segundos: haz un baile sensual a la persona que eligió la botella (si ambos aceptan) o paga 3 tragos.", "infierno"),
+          card("Quítate una prenda ahora mismo y déjala fuera durante 3 rondas (o bebe doble).", "infierno"),
+          card("Susurro sin censura: dile al oído exactamente qué le harías si se quedaran solos hoy esta noche.", "infierno"),
+          card("Tensión extrema: acércate a milímetros de sus labios durante 15 segundos sin tocarlos ni reírte.", "infierno"),
+          card("Confiesa en voz alta sin rodeos: ¿con quién de aquí te irías a la cama hoy si no hubiera consecuencias?", "infierno"),
+          card("Muestra tu último DM o foto picante reciente (o tómate 3 tragos seguidos).", "infierno"),
+          card("Hielo viajero: pásale un cubo de hielo del cuello a la clavícula a quien acepte sin usar las manos.", "infierno"),
+          card("Verdad o Reto INFIERNO obligatorio: toca el botón de abajo y cumple lo que salga (o castigo doble).", "infierno"),
+          card("Beso de mordida suave: un beso lento en la mandíbula y mordidita suave en el lóbulo (si ambos aceptan).", "infierno"),
+          card("Siéntate en las piernas de quien giró la botella (si ambos aceptan) durante toda la siguiente ronda.", "infierno"),
+          card("Audio caliente: graba 5 segundos diciendo una frase bien atrevida con tu voz más sexy y reprodúcelo al grupo.", "infierno"),
+          card("Intercambio de prendas: cambia una prenda con quien te apuntó durante 2 rondas (o doble trago).", "infierno"),
+          card("Ronda del Diablo: quien giró la botella inventa un reto +18 a medida (con consentimiento) o ambos beben triple.", "infierno"),
+          card("Sin manos: tómate un trago que sostenga la otra persona sin usar tus manos ni derramar una gota.", "infierno")
+        ]
+      }
+    };
+
+    const LEVEL_META = {
+      cielo: { label: '☁️ Cielo', short: 'Cielo', rank: 1 },
+      tierra: { label: '🌍 Tierra', short: 'Tierra', rank: 2 },
+      infierno: { label: '🔥 Infierno', short: 'Infierno', rank: 3 },
+      mix: { label: '🎲 Mix', short: 'Mix', rank: 99 }
+    };
+
+    // =========================================================================
+    // 2. SOUND ENGINE & HAPTICS
+    // =========================================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function vibrate(pattern) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(pattern);
+      } catch (e) {}
+    }
+
+    function playTone(freq = 440, duration = 0.08, type = 'sine', volume = 0.07) {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(volume, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    const sfx = {
+      click: () => playTone(520, 0.045, 'triangle', 0.055),
+      card: () => {
+        playTone(430, 0.06, 'sine', 0.055);
+        setTimeout(() => playTone(640, 0.085, 'sine', 0.065), 52);
+      },
+      spin: () => {
+        playTone(250, 0.14, 'triangle', 0.075);
+        setTimeout(() => playTone(370, 0.12, 'triangle', 0.055), 80);
+      },
+      tick: (pitch = 600) => playTone(pitch, 0.038, 'square', 0.036),
+      boom: () => {
+        vibrate([120, 40, 180]);
+        if (!state.soundEnabled) return;
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(140, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(26, ctx.currentTime + 0.58);
+          gain.gain.setValueAtTime(0.22, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.58);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.58);
+        } catch (e) {}
+      }
+    };
+
+    // =========================================================================
+    // 3. STATE & LOCALSTORAGE (preserva datos anteriores)
+    // =========================================================================
+    const STORAGE_KEYS = {
+      players: 'np_players_v2',
+      customCards: 'np_custom_cards_v2',
+      sound: 'np_sound_v1',
+      level: 'np_level_v1'
+    };
+
+    const AVATARS = ['😎', '🔥', '😈', '😜', '🤩', '🥳', '💃', '🕺', '😏', '👑', '🦊', '🦄', '🍹', '⚡', '💫'];
+
+    function loadPlayers() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.players) || '[]');
+        return raw.map(p => ({
+          name: p.name,
+          avatar: p.avatar || '😎',
+          points: Number(p.points) || 0,
+          penalties: Number(p.penalties) || 0
+        }));
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function loadCustomCards() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.customCards) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    const storedLevel = localStorage.getItem(STORAGE_KEYS.level);
+    const state = {
+      view: 'home',
+      mode: 'normal',
+      level: LEVEL_META[storedLevel] ? storedLevel : 'cielo',
+      soundEnabled: localStorage.getItem(STORAGE_KEYS.sound) !== 'false',
+      players: loadPlayers(),
+      customCards: loadCustomCards(),
+      currentPlayerIndex: 0,
+      lastWinnerIdx: null,
+      bottleRotation: 0,
+      bottleSpinning: false,
+      bombRunning: false,
+      bombTickInterval: null,
+      used: {}
+    };
+
+    function savePlayers() {
+      localStorage.setItem(STORAGE_KEYS.players, JSON.stringify(state.players));
+      renderPlayersUI();
+    }
+
+    function saveCustomCards() {
+      localStorage.setItem(STORAGE_KEYS.customCards, JSON.stringify(state.customCards));
+      renderCustomCardsUI();
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS & NAVIGATION
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2300);
+    }
+
+    function openModal(id) {
+      sfx.click();
+      document.getElementById(id).classList.remove('hidden');
+      if (id === 'playersModal') renderPlayersUI();
+      if (id === 'customCardModal') renderCustomCardsUI();
+    }
+
+    function closeModal(id) {
+      sfx.click();
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function triggerCardAnim(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.classList.remove('animate-card-pop');
+      void el.offsetWidth;
+      el.classList.add('animate-card-pop');
+    }
+
+    const VIEWS = {
+      home: { id: 'viewHome', title: 'Juegos de fiesta • Sin censura' },
+      tod: { id: 'viewTod', title: 'Verdad o Reto' },
+      likely: { id: 'viewLikely', title: '¿Quién es más probable?' },
+      never: { id: 'viewNever', title: 'Yo Nunca Nunca' },
+      bottle: { id: 'viewBottle', title: 'La Botella' },
+      bomb: { id: 'viewBomb', title: 'La Bomba' }
+    };
+
+    function openGame(gameKey) {
+      sfx.click();
+      stopBomb();
+      state.view = gameKey;
+      Object.values(VIEWS).forEach(v => document.getElementById(v.id).classList.add('hidden'));
+      document.getElementById(VIEWS[gameKey].id).classList.remove('hidden');
+      document.getElementById('headerSubtitle').textContent = VIEWS[gameKey].title;
+      document.getElementById('backHomeBtn').classList.toggle('hidden', gameKey === 'home');
+
+      if (gameKey === 'tod') updateCurrentPlayerBanner();
+      if (gameKey === 'bottle') renderBottleRing();
+    }
+
+    function goHome() {
+      openGame('home');
+    }
+
+    function updateProgress(fillId, countId, remaining, total, suffix = '') {
+      const fill = document.getElementById(fillId);
+      const label = document.getElementById(countId);
+      const usedCount = Math.max(0, total - remaining);
+      const pct = total > 0 ? Math.min(100, Math.round((usedCount / total) * 100)) : 0;
+      if (fill) fill.style.width = pct + '%';
+      if (label) label.textContent = `${remaining}/${total}${suffix}`;
+    }
+
+    // =========================================================================
+    // 5. DECK PICKER (Cielo / Tierra / Infierno / Mix)
+    // =========================================================================
+    function getDeck(type, mode) {
+      let base = [];
+      if (type === 'verdad' || type === 'reto') {
+        base = [...BASE_DATA.tod[type][mode]];
+      } else if (type === 'likely') {
+        base = [...BASE_DATA.likely[mode]];
+      } else if (type === 'never') {
+        base = [...BASE_DATA.never[mode]];
+      } else if (type === 'bomb') {
+        base = [...BASE_DATA.bomb[mode]];
+      } else if (type === 'bottle') {
+        base = [...BASE_DATA.bottlePrompts[mode]];
+      }
+
+      const extras = state.customCards
+        .filter(c => c.type === type && c.mode === mode)
+        .map(c => card(c.text, c.level || 'tierra'));
+
+      const all = [...base, ...extras];
+
+      // Mix incluye absolutamente todos los niveles mezclados
+      if (state.level === 'mix') {
+        return all;
+      }
+
+      const maxRank = LEVEL_META[state.level]?.rank || 3;
+      // En +18 nivel Infierno mostramos SOLO cartas Infierno sin diluir con Cielo/Tierra
+      const exactOnly = (state.level === 'infierno' && mode === 'hot');
+
+      let filtered = all.filter(item => {
+        const itemRank = LEVEL_META[item.level]?.rank || 2;
+        return exactOnly ? itemRank === maxRank : itemRank <= maxRank;
+      });
+
+      if (filtered.length === 0) {
+        filtered = all.filter(item => (LEVEL_META[item.level]?.rank || 2) <= maxRank);
+      }
+      if (filtered.length === 0) {
+        filtered = all;
+      }
+
+      return filtered;
+    }
+
+    function drawFromDeck(type, mode) {
+      const deck = getDeck(type, mode);
+      const key = `${type}_${mode}_${state.level}`;
+      if (!state.used[key]) state.used[key] = [];
+
+      const availableIndices = deck
+        .map((_, idx) => idx)
+        .filter(idx => !state.used[key].includes(idx));
+
+      if (availableIndices.length === 0) {
+        state.used[key] = [];
+        showToast('Mazo reiniciado y barajado 🔄');
+        return drawFromDeck(type, mode);
+      }
+
+      const pickedIdx = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+      state.used[key].push(pickedIdx);
+
+      return {
+        item: deck[pickedIdx],
+        text: deck[pickedIdx].text,
+        level: deck[pickedIdx].level || 'tierra',
+        remaining: deck.length - state.used[key].length,
+        total: deck.length
+      };
+    }
+
+    // =========================================================================
+    // 6. MODE, LEVEL & SOUND CONTROLS
+    // =========================================================================
+    function syncThemeAndHint() {
+      document.body.dataset.mode = state.mode;
+      document.body.dataset.level = state.level;
+
+      document.getElementById('modeNormalBtn').classList.toggle('is-active', state.mode === 'normal');
+      document.getElementById('modeHotBtn').classList.toggle('is-active', state.mode === 'hot');
+
+      const map = {
+        cielo: 'levelSkyBtn',
+        tierra: 'levelEarthBtn',
+        infierno: 'levelHellBtn',
+        mix: 'levelMixBtn'
+      };
+      Object.entries(map).forEach(([key, id]) => {
+        document.getElementById(id).classList.toggle('is-active', state.level === key);
+      });
+
+      const hint = document.getElementById('modeHint');
+      if (state.mode === 'normal') {
+        if (state.level === 'mix') {
+          hint.textContent = 'Modo Normal · Mezcla aleatoria de Cielo, Tierra e Infierno';
+        } else if (state.level === 'infierno') {
+          hint.textContent = 'Modo Normal · Incluye los retos más locos del grupo';
+        } else if (state.level === 'tierra') {
+          hint.textContent = 'Modo Normal · Nivel medio para calentar la fiesta';
+        } else {
+          hint.textContent = 'Modo relajado para reír con todos ✨';
+        }
+      } else {
+        if (state.level === 'infierno') {
+          hint.textContent = 'INFIERNO +18 activo · Solo cartas sin filtro 🔥';
+        } else if (state.level === 'mix') {
+          hint.textContent = 'Mix +18 activo · Cielo, Tierra e Infierno al azar 🎲';
+        } else if (state.level === 'tierra') {
+          hint.textContent = '+18 Tierra activo · Sube el ritmo con besos, prendas y poses';
+        } else {
+          hint.textContent = '+18 Cielo activo · Coqueteo ligero para romper el hielo';
+        }
+      }
+
+      const tag = document.getElementById('todLevelTag');
+      if (tag) tag.textContent = LEVEL_META[state.level]?.label || '☁️ Cielo';
+    }
+
+    function setMode(newMode) {
+      sfx.click();
+      vibrate(12);
+      state.mode = newMode;
+      syncThemeAndHint();
+      showToast(newMode === 'hot' ? 'Modo +18 Sin Censura 🔥' : 'Modo Normal 🎉');
+    }
+
+    function setLevel(level) {
+      sfx.click();
+      vibrate(10);
+      state.level = level;
+      localStorage.setItem(STORAGE_KEYS.level, level);
+      syncThemeAndHint();
+      showToast(level === 'mix' ? 'Mezcla de todos los niveles 🎲' : `Nivel: ${LEVEL_META[level].label}`);
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      localStorage.setItem(STORAGE_KEYS.sound, state.soundEnabled);
+      document.getElementById('soundToggleBtn').textContent = state.soundEnabled ? '🔊' : '🔇';
+      if (state.soundEnabled) sfx.click();
+      showToast(state.soundEnabled ? 'Sonido activado' : 'Sonido silenciado');
+    }
+
+    // =========================================================================
+    // 7. PLAYERS & SCOREBOARD
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function renderPlayersUI() {
+      document.getElementById('playersCountBadge').textContent = state.players.length;
+      const list = document.getElementById('playersList');
+      if (state.players.length === 0) {
+        list.innerHTML = '<p class="list-empty">Aún no hay jugadores.<br>Agrega nombres arriba para llevar turnos, puntos y La Botella.</p>';
+      } else {
+        const maxPts = Math.max(0, ...state.players.map(p => p.points || 0));
+        list.innerHTML = state.players.map((p, i) => {
+          const isLeader = maxPts > 0 && (p.points || 0) === maxPts;
+          return `
+            <div class="player-row ${isLeader ? 'is-leader' : ''}">
+              <div class="player-row-left">
+                <span class="player-row-avatar">${isLeader ? '👑' : p.avatar}</span>
+                <div style="min-width:0">
+                  <p class="player-row-name">${escapeHtml(p.name)}</p>
+                  <p class="player-row-meta">${p.points || 0} pts • ${p.penalties || 0} castigos</p>
+                </div>
+              </div>
+              <div class="row-actions">
+                <button class="mini-btn ok" onclick="adjustPlayerScore(${i}, 'points', 1)">+1</button>
+                <button class="mini-btn shot" onclick="adjustPlayerScore(${i}, 'penalties', 1)">🥃</button>
+                <button class="mini-btn del" onclick="removePlayer(${i})" aria-label="Eliminar">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      updateCurrentPlayerBanner();
+      renderBottleRing();
+    }
+
+    function adjustPlayerScore(index, field, delta) {
+      if (!state.players[index]) return;
+      sfx.click();
+      state.players[index][field] = Math.max(0, (state.players[index][field] || 0) + delta);
+      savePlayers();
+    }
+
+    function resetScores() {
+      if (state.players.length === 0) return;
+      sfx.click();
+      state.players = state.players.map(p => ({ ...p, points: 0, penalties: 0 }));
+      savePlayers();
+      showToast('Marcador reiniciado');
+    }
+
+    function removePlayer(index) {
+      sfx.click();
+      state.players.splice(index, 1);
+      if (state.currentPlayerIndex >= state.players.length) state.currentPlayerIndex = 0;
+      if (state.lastWinnerIdx === index) state.lastWinnerIdx = null;
+      savePlayers();
+    }
+
+    function clearPlayers() {
+      if (state.players.length === 0) return;
+      sfx.click();
+      state.players = [];
+      state.currentPlayerIndex = 0;
+      state.lastWinnerIdx = null;
+      savePlayers();
+      showToast('Lista de jugadores limpiada');
+    }
+
+    function updateCurrentPlayerBanner() {
+      const nameEl = document.getElementById('todPlayerName');
+      const avatarEl = document.getElementById('todPlayerAvatar');
+      const statsEl = document.getElementById('todPlayerStats');
+      if (state.players.length === 0) {
+        nameEl.textContent = 'Todos / Libre';
+        avatarEl.textContent = '😎';
+        statsEl.textContent = 'Agrega jugadores para llevar puntos';
+      } else {
+        const p = state.players[state.currentPlayerIndex % state.players.length];
+        nameEl.textContent = p.name;
+        avatarEl.textContent = p.avatar;
+        statsEl.textContent = `${p.points || 0} pts • ${p.penalties || 0} castigos`;
+      }
+    }
+
+    function rotatePlayer(context) {
+      sfx.click();
+      if (state.players.length === 0) {
+        openModal('playersModal');
+        return;
+      }
+      state.currentPlayerIndex = (state.currentPlayerIndex + 1) % state.players.length;
+      updateCurrentPlayerBanner();
+      if (context === 'tod') {
+        const p = state.players[state.currentPlayerIndex];
+        showToast(`Turno de ${p.name} ${p.avatar}`);
+      }
+    }
+
+    // =========================================================================
+    // 8. CUSTOM CARDS MANAGER (CREATE + VIEW + DELETE)
+    // =========================================================================
+    const CUSTOM_TYPE_LABELS = {
+      verdad: 'Verdad',
+      reto: 'Reto',
+      likely: 'Más probable',
+      never: 'Yo nunca'
+    };
+
+    function renderCustomCardsUI() {
+      document.getElementById('customCountBadge').textContent = state.customCards.length;
+      document.getElementById('savedCustomCount').textContent = state.customCards.length;
+      const list = document.getElementById('customCardsList');
+      if (!list) return;
+      if (state.customCards.length === 0) {
+        list.innerHTML = '<p class="list-empty">Todavía no has guardado cartas propias.</p>';
+        return;
+      }
+      list.innerHTML = state.customCards.map((c, i) => `
+        <div class="custom-card-item">
+          <div style="min-width:0">
+            <span class="custom-card-tags">${CUSTOM_TYPE_LABELS[c.type] || c.type} • ${c.mode === 'hot' ? '+18' : 'Normal'} • ${LEVEL_META[c.level]?.short || c.level}</span>
+            <p class="custom-card-text">${escapeHtml(c.text)}</p>
+          </div>
+          <button class="mini-btn del" onclick="removeCustomCard(${i})" aria-label="Eliminar carta">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function removeCustomCard(index) {
+      sfx.click();
+      state.customCards.splice(index, 1);
+      saveCustomCards();
+      showToast('Carta eliminada');
+    }
+
+    // =========================================================================
+    // 9. GAME: VERDAD O RETO
+    // =========================================================================
+    function drawTod(type) {
+      sfx.card();
+      vibrate(14);
+      const cardData = drawFromDeck(type, state.mode);
+      const badge = document.getElementById('todBadge');
+      const levelTag = document.getElementById('todLevelTag');
+      const cornerTop = document.getElementById('todCornerTop');
+      const cornerBot = document.getElementById('todCornerBot');
+      const isHellCard = state.mode === 'hot' && cardData.level === 'infierno';
+
+      const cornerLetter = type === 'verdad' ? 'V' : 'R';
+      cornerTop.textContent = cornerLetter;
+      cornerBot.textContent = cornerLetter;
+
+      if (type === 'verdad') {
+        badge.textContent = isHellCard
+          ? '🤫 Verdad Infierno +18'
+          : (state.mode === 'hot' ? '🤫 Verdad +18' : '🤫 Verdad');
+      } else {
+        badge.textContent = isHellCard
+          ? '🔥 Reto Infierno +18'
+          : (state.mode === 'hot' ? '🔥 Reto +18' : '🔥 Reto');
+      }
+
+      levelTag.textContent = LEVEL_META[cardData.level]?.label || LEVEL_META[state.level].label;
+      document.getElementById('todText').textContent = cardData.text;
+      updateProgress('todProgressFill', 'todDeckCounter', cardData.remaining, cardData.total);
+      document.getElementById('todActionRow').classList.remove('hidden');
+      triggerCardAnim('todCardBox');
+    }
+
+    function completeTod(action) {
+      sfx.click();
+      const currentPlayer = state.players.length > 0
+        ? state.players[state.currentPlayerIndex % state.players.length]
+        : null;
+
+      if (action === 'done') {
+        if (currentPlayer) {
+          currentPlayer.points = (currentPlayer.points || 0) + 1;
+          savePlayers();
+        }
+        vibrate(20);
+        showToast('¡Cumplido! +1 punto');
+      }
+      if (action === 'shot') {
+        if (currentPlayer) {
+          currentPlayer.penalties = (currentPlayer.penalties || 0) + 1;
+          savePlayers();
+        }
+        vibrate([25, 30, 25]);
+        showToast('Castigo anotado 🥃');
+      }
+      if (state.players.length > 0) {
+        state.currentPlayerIndex = (state.currentPlayerIndex + 1) % state.players.length;
+        updateCurrentPlayerBanner();
+      }
+
+      document.getElementById('todCornerTop').textContent = 'VR';
+      document.getElementById('todCornerBot').textContent = 'VR';
+      document.getElementById('todBadge').textContent = 'Elige tu destino';
+      document.getElementById('todLevelTag').textContent = LEVEL_META[state.level]?.label || '☁️ Cielo';
+      document.getElementById('todText').innerHTML = '¿Prefieres <span class="accent">Verdad</span> o te atreves con un <span class="accent">Reto</span>?';
+      document.getElementById('todActionRow').classList.add('hidden');
+      triggerCardAnim('todCardBox');
+    }
+
+    // =========================================================================
+    // 10. GAME: ¿QUIÉN ES MÁS PROBABLE?
+    // =========================================================================
+    function drawLikely() {
+      sfx.card();
+      vibrate(12);
+      const cardData = drawFromDeck('likely', state.mode);
+      const isHellCard = state.mode === 'hot' && cardData.level === 'infierno';
+      document.getElementById('likelyModeTag').textContent = isHellCard
+        ? 'INFIERNO +18 🔥'
+        : `${state.mode === 'hot' ? '+18' : 'Normal'} • ${LEVEL_META[cardData.level].label}`;
+      document.getElementById('likelyText').textContent = cardData.text;
+      updateProgress('likelyProgressFill', 'likelyDeckCounter', cardData.remaining, cardData.total);
+      triggerCardAnim('likelyCardBox');
+    }
+
+    // =========================================================================
+    // 11. GAME: YO NUNCA NUNCA
+    // =========================================================================
+    function drawNever() {
+      sfx.card();
+      vibrate(12);
+      const cardData = drawFromDeck('never', state.mode);
+      const isHellCard = state.mode === 'hot' && cardData.level === 'infierno';
+      document.getElementById('neverModeTag').textContent = isHellCard
+        ? 'INFIERNO +18 🔥'
+        : `${state.mode === 'hot' ? '+18' : 'Normal'} • ${LEVEL_META[cardData.level].label}`;
+      document.getElementById('neverText').textContent = cardData.text;
+      updateProgress('neverProgressFill', 'neverDeckCounter', cardData.remaining, cardData.total);
+      triggerCardAnim('neverCardBox');
+    }
+
+    // =========================================================================
+    // 12. GAME: LA BOTELLA
+    // =========================================================================
+    function renderBottleRing() {
+      const ring = document.getElementById('bottlePlayersRing');
+      if (!ring) return;
+      if (state.players.length === 0) {
+        ring.innerHTML = '';
+        return;
+      }
+      const radius = 44;
+      ring.innerHTML = state.players.map((p, i) => {
+        const angleDeg = (360 / state.players.length) * i - 90;
+        const rad = (angleDeg * Math.PI) / 180;
+        const x = 50 + radius * Math.cos(rad);
+        const y = 50 + radius * Math.sin(rad);
+        const winnerCls = state.lastWinnerIdx === i ? 'is-winner' : '';
+        return `
+          <span class="bottle-chip ${winnerCls}" style="left:${x}%; top:${y}%;">
+            ${p.avatar} ${escapeHtml(p.name)}
+          </span>
+        `;
+      }).join('');
+    }
+
+    function spinBottle() {
+      if (state.bottleSpinning) return;
+      state.bottleSpinning = true;
+      state.lastWinnerIdx = null;
+      renderBottleRing();
+      sfx.spin();
+      vibrate(18);
+
+      const btn = document.getElementById('spinBtn');
+      const resultText = document.getElementById('bottleResultText');
+      const promptText = document.getElementById('bottlePromptText');
+      const quickActions = document.getElementById('bottleQuickActions');
+      const bottle = document.getElementById('bottleElement');
+
+      btn.disabled = true;
+      btn.textContent = 'GIRANDO...';
+      resultText.textContent = 'Girando la botella...';
+      promptText.classList.add('hidden');
+      quickActions.classList.add('hidden');
+
+      const extraSpins = 4 + Math.floor(Math.random() * 4);
+      const randomDeg = Math.floor(Math.random() * 360);
+      state.bottleRotation += extraSpins * 360 + randomDeg;
+      bottle.style.transform = `rotate(${state.bottleRotation}deg)`;
+
+      setTimeout(() => {
+        state.bottleSpinning = false;
+        btn.disabled = false;
+        btn.textContent = 'GIRAR DE NUEVO';
+
+        const prompt = drawFromDeck('bottle', state.mode).text;
+        promptText.textContent = prompt;
+        promptText.classList.remove('hidden');
+
+        if (state.players.length > 0) {
+          const normalized = ((state.bottleRotation % 360) + 360) % 360;
+          const slice = 360 / state.players.length;
+          const winnerIdx = Math.floor(((normalized + slice / 2) % 360) / slice) % state.players.length;
+          state.currentPlayerIndex = winnerIdx;
+          state.lastWinnerIdx = winnerIdx;
+          renderBottleRing();
+          const winner = state.players[winnerIdx];
+          resultText.innerHTML = `Eligió a <span class="winner-name">${escapeHtml(winner.name)} ${winner.avatar}</span>`;
+        } else {
+          resultText.textContent = '¡A quien apunta la tapa!';
+        }
+        quickActions.classList.remove('hidden');
+        vibrate([25, 25, 45]);
+        sfx.card();
+      }, 4200);
+    }
+
+    function sendBottleToTod(choice) {
+      openGame('tod');
+      drawTod(choice);
+    }
+
+    // =========================================================================
+    // 13. GAME: LA BOMBA
+    // =========================================================================
+    const BOMB_RING_CIRC = 295.3;
+
+    function startBomb() {
+      if (state.bombRunning) return;
+      state.bombRunning = true;
+      sfx.click();
+      vibrate(18);
+
+      const picked = drawFromDeck('bomb', state.mode);
+      const emoji = document.getElementById('bombEmoji');
+      const badge = document.getElementById('bombStatusBadge');
+      const catText = document.getElementById('bombCategoryText');
+      const hint = document.getElementById('bombHintText');
+      const btn = document.getElementById('bombActionBtn');
+      const box = document.getElementById('bombCardBox');
+      const ring = document.getElementById('bombRingFill');
+
+      box.classList.remove('boom-shake');
+      emoji.textContent = '💣';
+      emoji.classList.add('bomb-ticking');
+      emoji.style.setProperty('--pulse-speed', '0.68s');
+      badge.textContent = (state.mode === 'hot' && picked.level === 'infierno')
+        ? 'INFIERNO +18 • ¡CORRE!'
+        : '¡CORRE! TEMA ACTIVO';
+      catText.textContent = picked.text;
+      hint.textContent = 'Di una respuesta y pásalo rápido antes del ¡BOOM!';
+      btn.disabled = true;
+      btn.textContent = 'TICK... TACK...';
+      if (ring) {
+        ring.style.strokeDashoffset = '0';
+        ring.style.stroke = 'var(--accent)';
+      }
+
+      const durationMs = (10 + Math.floor(Math.random() * 14)) * 1000;
+      const startTime = Date.now();
+
+      function tickLoop() {
+        if (!state.bombRunning) return;
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(elapsed / durationMs, 1);
+
+        if (ring) {
+          ring.style.strokeDashoffset = String(BOMB_RING_CIRC * progress);
+          ring.style.stroke = progress > 0.72 ? '#FF3B30' : progress > 0.42 ? '#FF8A3D' : 'var(--accent)';
+        }
+
+        if (progress > 0.75) {
+          emoji.style.setProperty('--pulse-speed', '0.22s');
+          sfx.tick(900);
+        } else if (progress > 0.45) {
+          emoji.style.setProperty('--pulse-speed', '0.4s');
+          sfx.tick(720);
+        } else {
+          sfx.tick(560);
+        }
+
+        if (progress >= 1) {
+          explodeBomb();
+        } else {
+          const nextDelay = progress > 0.75 ? 210 : progress > 0.45 ? 390 : 640;
+          state.bombTickInterval = setTimeout(tickLoop, nextDelay);
+        }
+      }
+      tickLoop();
+    }
+
+    function explodeBomb() {
+      state.bombRunning = false;
+      sfx.boom();
+      const emoji = document.getElementById('bombEmoji');
+      const badge = document.getElementById('bombStatusBadge');
+      const catText = document.getElementById('bombCategoryText');
+      const hint = document.getElementById('bombHintText');
+      const btn = document.getElementById('bombActionBtn');
+      const box = document.getElementById('bombCardBox');
+      const ring = document.getElementById('bombRingFill');
+
+      emoji.classList.remove('bomb-ticking');
+      emoji.textContent = '💥';
+      box.classList.add('boom-shake');
+      if (ring) ring.style.strokeDashoffset = String(BOMB_RING_CIRC);
+      badge.textContent = '¡EXPLOTÓ!';
+      catText.textContent = '¡BOOM! Quien tenía el teléfono pierde.';
+      hint.textContent = state.mode === 'hot'
+        ? (state.level === 'infierno'
+          ? 'Castigo: 3 tragos o cumple un Reto INFIERNO +18 🔥'
+          : 'Castigo: 2 tragos o responde una Verdad +18 🔥')
+        : 'Castigo: 1 trago o cumple un Reto divertido 🎉';
+      btn.disabled = false;
+      btn.textContent = 'JUGAR OTRA VEZ';
+    }
+
+    function stopBomb() {
+      state.bombRunning = false;
+      clearTimeout(state.bombTickInterval);
+      const emoji = document.getElementById('bombEmoji');
+      if (emoji) {
+        emoji.classList.remove('bomb-ticking');
+        emoji.textContent = '💣';
+      }
+      const ring = document.getElementById('bombRingFill');
+      if (ring) {
+        ring.style.strokeDashoffset = '0';
+        ring.style.stroke = 'var(--accent)';
+      }
+      const btn = document.getElementById('bombActionBtn');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'INICIAR BOMBA';
+      }
+    }
+
+    // =========================================================================
+    // 14. EVENT LISTENERS, KEYBOARD SHORTCUTS & INIT
+    // =========================================================================
+    document.getElementById('backHomeBtn').addEventListener('click', goHome);
+    document.getElementById('soundToggleBtn').addEventListener('click', toggleSound);
+    document.getElementById('playersBtn').addEventListener('click', () => openModal('playersModal'));
+    document.getElementById('openCustomCardBtn').addEventListener('click', () => openModal('customCardModal'));
+    document.getElementById('modeNormalBtn').addEventListener('click', () => setMode('normal'));
+    document.getElementById('modeHotBtn').addEventListener('click', () => setMode('hot'));
+
+    document.getElementById('addPlayerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('playerNameInput');
+      const name = input.value.trim();
+      if (!name) return;
+      const avatar = AVATARS[state.players.length % AVATARS.length];
+      state.players.push({ name, avatar, points: 0, penalties: 0 });
+      input.value = '';
+      sfx.click();
+      savePlayers();
+      showToast(`${name} ${avatar} se unió`);
+    });
+
+    document.getElementById('customCardForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = document.getElementById('customType').value;
+      const mode = document.getElementById('customMode').value;
+      const level = document.getElementById('customLevel').value;
+      const text = document.getElementById('customText').value.trim();
+      if (!text) {
+        showToast('Escribe una pregunta o reto primero');
+        return;
+      }
+      state.customCards.unshift({ type, mode, level, text });
+      saveCustomCards();
+      document.getElementById('customText').value = '';
+      sfx.card();
+      showToast('Carta guardada en el mazo');
+    });
+
+    ['playersModal', 'customCardModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (e.key === 'Escape') {
+        const playersOpen = !document.getElementById('playersModal').classList.contains('hidden');
+        const customOpen = !document.getElementById('customCardModal').classList.contains('hidden');
+        if (playersOpen) return closeModal('playersModal');
+        if (customOpen) return closeModal('customCardModal');
+        if (state.view !== 'home') goHome();
+        return;
+      }
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.code === 'Space') {
+        if (state.view === 'likely') { e.preventDefault(); drawLikely(); }
+        if (state.view === 'never') { e.preventDefault(); drawNever(); }
+        if (state.view === 'bottle' && !state.bottleSpinning) { e.preventDefault(); spinBottle(); }
+      }
+    });
+
+    // Init
+    document.getElementById('soundToggleBtn').textContent = state.soundEnabled ? '🔊' : '🔇';
+    syncThemeAndHint();
+    renderPlayersUI();
+    renderCustomCardsUI();
+  </script>
+</body>
+</html>
